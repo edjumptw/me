@@ -146,6 +146,8 @@ img{display:block;max-width:100%}
 .seg{position:relative;display:grid;padding:var(--pad-seg);background:var(--fill);border-radius:var(--radius-seg)}
 .seg-2{grid-template-columns:repeat(2,1fr)}
 .seg-4{grid-template-columns:repeat(4,1fr)}
+.seg-5{grid-template-columns:repeat(5,1fr)}
+@media (max-width:23.75rem){.seg-5 a{font-size:.8125rem;letter-spacing:0}}
 .seg button,.seg a{
   position:relative;z-index:1;display:flex;align-items:center;justify-content:center;
   min-height:2.25rem;border:0;background:transparent;cursor:pointer;
@@ -311,6 +313,48 @@ img{display:block;max-width:100%}
 }
 @media (hover:hover){.btn.btn-prominent:hover::after{transform:translateX(.1875rem) rotate(45deg)}}
 @media (min-width:56rem){.hero .btn.btn-prominent{width:auto}}
+[hidden]{display:none !important}
+
+/* ── 首屏：我在做的三件事 ── */
+.doing{margin-top:1.5rem;list-style:none;display:grid;gap:.5rem;max-width:34rem}
+.doing li{display:grid;grid-template-columns:1.75rem minmax(0,1fr);font-size:.9375rem;line-height:1.55}
+.doing .n{font-size:.75rem;font-weight:600;line-height:2.05;letter-spacing:.04em;color:var(--accent);font-variant-numeric:tabular-nums}
+.doing b{font-weight:600;color:var(--ink)}
+.doing .d{color:var(--ink-2)}
+.hero-more{display:inline-block;margin-top:.875rem;font-size:.875rem;line-height:1.6;color:var(--ink-2);text-decoration:none}
+.hero-more b{color:var(--accent);font-weight:600}
+@media (hover:hover){.hero-more:hover b{text-decoration:underline;text-underline-offset:.2em}}
+
+/* ── 課程與報名 ── */
+#shop .sec-lede{margin:0 .125rem 1.25rem;font-size:.9375rem}
+.offers{display:grid;gap:.75rem}
+.offer{
+  display:flex;flex-direction:column;padding:1.375rem 1.25rem 1.25rem;
+  background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);
+}
+.offer.is-main{box-shadow:var(--shadow), inset 0 0 0 .09375rem var(--accent)}
+.offer-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:.125rem .75rem}
+.offer-host{font-size:.75rem;line-height:1.6;letter-spacing:.02em;color:var(--ink-3)}
+.offer-title{margin-top:.375rem;font-size:1.25rem;font-weight:700;line-height:1.3;letter-spacing:-.016em}
+.offer-when{margin-top:.375rem;font-size:.9375rem;font-weight:500;line-height:1.5}
+.offer-desc{margin-top:.5rem;font-size:.9375rem;line-height:1.65;color:var(--ink-2)}
+.price{list-style:none;display:grid;gap:.375rem;margin-top:1rem;padding-top:.875rem;border-top:.0625rem solid var(--sep)}
+.price li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-size:.875rem;line-height:1.5;color:var(--ink-2)}
+.price li b{flex:none;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.price li.main{font-size:1rem;color:var(--ink)}
+.price li.main b{font-size:1.0625rem}
+.offer-fine{margin-top:.75rem;font-size:.8125rem;line-height:1.6;color:var(--ink-3)}
+.offer-act{margin-top:1.125rem}
+.offer-act .btn{width:100%}
+@media (min-width:56rem){
+  #shop .sec-lede{margin:1.25rem 0 0}
+  .offers{grid-template-columns:1fr 1fr;gap:1rem;align-items:stretch}
+  .offer{padding:1.625rem 1.625rem 1.5rem}
+  .offer.is-main,.offer.is-wide{grid-column:1/-1}
+  .offer-act{margin-top:auto;padding-top:1.25rem}
+  .offer-act .btn{width:auto;min-width:10rem}
+  .offer.is-main .price{max-width:28rem}
+}
 
 /* ── 關於我 ── */
 .disc{background:var(--surface);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
@@ -439,10 +483,17 @@ img{display:block;max-width:100%}
   </p>
   </div>
 
+  <ol class="doing" aria-label="我在做的事">
+    <li><span class="n">01</span><span><b class="zh">兩岸商務建橋</b><b class="en-text">Cross-strait business bridging</b><span class="d zh">　BNC 會員、市場考察與對接</span><span class="d en-text"> · BNC membership, market visits and introductions</span></span></li>
+    <li><span class="n">02</span><span><b class="zh">老闆的 AI 實作課</b><b class="en-text">Hands-on AI for business owners</b><span class="d zh">　工作坊、實戰營、說明會</span><span class="d en-text"> · Workshops, bootcamps and free online talks</span></span></li>
+    <li><span class="n">03</span><span><b class="zh">自媒體與 Podcast</b><b class="en-text">Media & podcast</b><span class="d zh">　陳執董的商業洞察</span><span class="d en-text"> · Business Insight with Jump</span></span></li>
+  </ol>
+
   <div class="cta-entry">
-    <a class="btn btn-prominent press" href="https://edjumptw.github.io/boss-ai/" target="_blank" rel="noopener"><span class="zh">12/30 高雄｜老闆 AI 工作坊報名</span><span class="en-text">12/30 Kaohsiung · AI Workshop for Business Owners</span></a>
+    <a class="btn btn-prominent press" href="https://edjumptw.github.io/boss-ai/" target="_blank" rel="noopener" data-until="2026-12-27T23:59:59+08:00"><span class="zh">12/30 高雄｜老闆 AI 工作坊報名</span><span class="en-text">12/30 Kaohsiung · AI Workshop for Business Owners</span></a>
     <a class="btn ghost press" href="https://line.me/ti/g2/7qQim1WtxNfE2pEp_WWH5THJNdgmu-qiC3qByg" target="_blank" rel="noopener"><span class="zh">加入陳執董的商業社群（LINE）</span><span class="en-text">Join Jump's Business Community (LINE)</span></a>
   </div>
+  <a class="hero-more" href="#shop"><span class="zh">還有其他課程和免費說明會，<b>看全部課程與報名 ↓</b></span><span class="en-text">More courses and free talks — <b>see all courses ↓</b></span></a>
 
   <div class="chips">
     <span class="chip"><span class="zh">台灣行銷人協會 理事長</span><span class="en-text">Taiwan Marketers Association President</span></span>
@@ -463,9 +514,10 @@ img{display:block;max-width:100%}
 
 <nav class="bar" id="bar" aria-label="頁面導覽">
   <div class="wrap">
-    <div class="seg seg-4" id="navSeg">
+    <div class="seg seg-5" id="navSeg">
       <span class="seg-thumb" id="navThumb" aria-hidden="true"></span>
-      <a class="press" href="#content" aria-current="true"><span class="zh">內容</span><span class="en-text">Content</span></a>
+      <a class="press" href="#shop" aria-current="true"><span class="zh">報名</span><span class="en-text">Courses</span></a>
+      <a class="press" href="#content"><span class="zh">內容</span><span class="en-text">Content</span></a>
       <a class="press" href="#listen"><span class="zh">收聽</span><span class="en-text">Listen</span></a>
       <a class="press" href="#about"><span class="zh">關於</span><span class="en-text">About</span></a>
       <a class="press" href="#connect"><span class="zh">聯繫</span><span class="en-text">Connect</span></a>
@@ -474,6 +526,62 @@ img{display:block;max-width:100%}
 </nav>
 
 <main class="wrap">
+
+  <!-- 課程與報名：每張卡片用 data-until 設下架時間（台北時間），過了就自動隱藏 -->
+  <section class="sec" id="shop">
+    <div class="sec-head"><h2><span class="zh">課程與報名</span><span class="en-text">Courses & Sign-up</span></h2>
+    <p class="sec-lede"><span class="zh">近期可以報名的課程和活動。報名、付款都在各自的報名頁完成。</span><span class="en-text">Upcoming courses and events. Sign-up and payment are handled on each course page.</span></p></div>
+    <div class="sec-body">
+    <div class="offers">
+      <article class="offer is-main" data-until="2026-12-27T23:59:59+08:00">
+        <div class="offer-meta">
+          <span class="tag"><span class="zh">主推・高雄實體</span><span class="en-text">Featured · In person, Kaohsiung</span></span>
+          <span class="offer-host"><span class="zh">國際人脈商業有限公司 主辦</span><span class="en-text">Hosted by International Business Network Co., Ltd.</span></span>
+        </div>
+        <h3 class="offer-title"><span class="zh">老闆 AI 工作坊</span><span class="en-text">AI Workshop for Business Owners</span></h3>
+        <p class="offer-when"><span class="zh">2026/12/30（三）09:00–16:00・限 15 位</span><span class="en-text">Wed 30 Dec 2026 · 09:00–16:00 · 15 seats</span></p>
+        <p class="offer-desc"><span class="zh">給一人公司到 50 人公司、還在親自跑業務、盯進度的老闆。想用 AI，又不想從頭自己摸索。</span><span class="en-text">For owners of 1–50 person companies who still run sales and projects themselves, and want to use AI without figuring it all out alone.</span></p>
+        <ul class="price">
+          <li class="main"><span class="zh">定價</span><span class="en-text">Price</span><b>NT$5,800</b></li>
+          <li><span class="zh">兩人同行或 BNC 會員推薦・每人</span><span class="en-text">Two together, or referred by a BNC member (each)</span><b>NT$4,800</b></li>
+          <li><span class="zh">BNC 會員</span><span class="en-text">BNC members</span><b>NT$3,600</b></li>
+        </ul>
+        <p class="offer-fine"><span class="zh">優惠不疊加・報名至 12/27（日）23:59・12/23（三）前取消全額退費・請自備筆電</span><span class="en-text">Discounts don't combine · Sign up by Sun 27 Dec, 23:59 · Full refund if cancelled before Wed 23 Dec · Bring a laptop</span></p>
+        <div class="offer-act"><a class="btn press" href="https://edjumptw.github.io/boss-ai/" target="_blank" rel="noopener"><span class="zh">我要報名</span><span class="en-text">Sign up</span></a></div>
+      </article>
+      <article class="offer" data-until="2026-12-15T15:30:00+08:00">
+        <div class="offer-meta">
+          <span class="tag"><span class="zh">免費・線上</span><span class="en-text">Free · Online</span></span>
+          <span class="offer-host">Zoom</span>
+        </div>
+        <h3 class="offer-title"><span class="zh">AI 社群獲客免費說明會</span><span class="en-text">Free Talk: AI for Social Selling</span></h3>
+        <p class="offer-when"><span class="zh">2026/12/15（二）14:30–15:30・老闆場</span><span class="en-text">Tue 15 Dec 2026 · 14:30–15:30 · For business owners</span></p>
+        <p class="offer-desc"><span class="zh">想用 AI 做社群、找客源，但還不確定適不適合自己，先花一小時聽聽看。</span><span class="en-text">Curious about using AI to find customers on social media? Spend an hour and see if it fits you.</span></p>
+        <div class="offer-act"><a class="btn ghost press" href="https://edjumptw.github.io/kma-kk/talks/" target="_blank" rel="noopener"><span class="zh">免費報名</span><span class="en-text">Register free</span></a></div>
+      </article>
+      <article class="offer" data-until="2027-01-15T23:59:59+08:00">
+        <div class="offer-meta">
+          <span class="tag"><span class="zh">兩天實體課・高雄場</span><span class="en-text">2-day course · Kaohsiung</span></span>
+          <span class="offer-host"><span class="zh">社團法人高雄市行銷人協會 主辦</span><span class="en-text">Hosted by Kaohsiung City Marketers Association</span></span>
+        </div>
+        <h3 class="offer-title"><span class="zh">AI 社群獲客變現實戰營</span><span class="en-text">AI Social Selling Bootcamp</span></h3>
+        <p class="offer-when"><span class="zh">2027/1/16–17（六、日）09:00–16:00・含午餐</span><span class="en-text">Sat–Sun 16–17 Jan 2027 · 09:00–16:00 · Lunch included</span></p>
+        <p class="offer-desc"><span class="zh">KK 老師講師團隊授課。兩天做出定位片和業配片兩支短影音，帶走 7 天內容排程和 30 天經營計畫。</span><span class="en-text">Taught by KK's instructor team. Make two short videos in two days and leave with a 7-day content schedule and a 30-day plan.</span></p>
+        <ul class="price">
+          <li class="main" data-until="2026-12-19T23:59:59+08:00"><span class="zh">12/19 前報名</span><span class="en-text">Sign up by 19 Dec</span><b>NT$29,800</b></li>
+          <li><span class="zh">定價</span><span class="en-text">Price</span><b>NT$39,800</b></li>
+        </ul>
+        <p class="offer-fine"><span class="zh">價格依距離開課的週數調整，早報名較優惠・協會及協辦單位會員一律享最低價・2 人以上團報至少享次低價</span><span class="en-text">Price depends on how early you sign up · Association members always get the lowest price · Groups of 2+ get at least the second-lowest price</span></p>
+        <div class="offer-act"><a class="btn ghost press" href="https://edjumptw.github.io/kma-kk/" target="_blank" rel="noopener"><span class="zh">看課程與報名</span><span class="en-text">Details & sign-up</span></a></div>
+      </article>
+      <div class="offer is-wide" id="shopEmpty" hidden>
+        <h3 class="offer-title"><span class="zh">新課程整理中</span><span class="en-text">New courses coming soon</span></h3>
+        <p class="offer-desc"><span class="zh">加入 LINE 商業社群，開放報名時第一時間通知你。</span><span class="en-text">Join the LINE community to hear as soon as sign-up opens.</span></p>
+        <div class="offer-act"><a class="btn ghost press" href="https://line.me/ti/g2/7qQim1WtxNfE2pEp_WWH5THJNdgmu-qiC3qByg" target="_blank" rel="noopener"><span class="zh">加入 LINE 社群</span><span class="en-text">Join on LINE</span></a></div>
+      </div>
+    </div>
+    </div>
+  </section>
 
   <!-- 核心內容 -->
   <section class="sec" id="content">
@@ -763,6 +871,16 @@ img{display:block;max-width:100%}
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  /* ── 課程下架：過了 data-until（含時區）就隱藏；全部下架時顯示「新課程整理中」 ── */
+  var now = Date.now();
+  Array.prototype.forEach.call(document.querySelectorAll('[data-until]'), function(el){
+    var t = Date.parse(el.getAttribute('data-until'));
+    if (!isNaN(t) && now > t) el.hidden = true;
+  });
+  if (!document.querySelector('.offers .offer[data-until]:not([hidden])')){
+    document.getElementById('shopEmpty').hidden = false;
+  }
+
   /* ── 彈簧：從畫面當下的值出發，可中斷、可反向、會帶速度 ──
      damping 1.0 = 不回彈；response = 到位速度（秒）。 */
   function Spring(value, opts){
@@ -854,7 +972,7 @@ img{display:block;max-width:100%}
   });
 
   /* 捲動定位：目前看的是哪一段 */
-  var sections = ['content','listen','about','connect'].map(function(id){ return document.getElementById(id); });
+  var sections = ['shop','content','listen','about','connect'].map(function(id){ return document.getElementById(id); });
   if ('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
