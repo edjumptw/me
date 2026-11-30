@@ -574,6 +574,18 @@ img{display:block;max-width:100%}
         <p class="offer-fine"><span class="zh">價格依距離開課的週數調整，早報名較優惠・協會及協辦單位會員一律享最低價・2 人以上團報至少享次低價</span><span class="en-text">Price depends on how early you sign up · Association members always get the lowest price · Groups of 2+ get at least the second-lowest price</span></p>
         <div class="offer-act"><a class="btn ghost press" href="https://edjumptw.github.io/kma-kk/" target="_blank" rel="noopener"><span class="zh">看課程與報名</span><span class="en-text">Details & sign-up</span></a></div>
       </article>
+      <article class="offer is-wide">
+        <div class="offer-meta">
+          <span class="tag"><span class="zh">線上訂閱・隨時加入</span><span class="en-text">Online subscription · Join anytime</span></span>
+        </div>
+        <h3 class="offer-title"><span class="zh">AI × 兩岸資訊訂閱群</span><span class="en-text">AI × Cross-Strait Briefing</span></h3>
+        <p class="offer-desc"><span class="zh">給想掌握 AI 與兩岸重點、又沒時間自己整理的老闆。</span><span class="en-text">For business owners who want the key AI and cross-strait updates without the time to track them.</span></p>
+        <ul class="price">
+          <li class="main"><span class="zh">月費</span><span class="en-text">Monthly</span><b>NT$99</b></li>
+          <li><span class="zh">年費（買 10 個月送 2 個月）</span><span class="en-text">Yearly (12 months for the price of 10)</span><b>NT$990</b></li>
+        </ul>
+        <div class="offer-act"><a class="btn ghost press" href="https://portaly.cc/whbnc" target="_blank" rel="noopener"><span class="zh">訂閱</span><span class="en-text">Subscribe</span></a></div>
+      </article>
       <div class="offer is-wide" id="shopEmpty" hidden>
         <h3 class="offer-title"><span class="zh">新課程整理中</span><span class="en-text">New courses coming soon</span></h3>
         <p class="offer-desc"><span class="zh">加入 LINE 商業社群，開放報名時第一時間通知你。</span><span class="en-text">Join the LINE community to hear as soon as sign-up opens.</span></p>
@@ -877,7 +889,7 @@ img{display:block;max-width:100%}
     var t = Date.parse(el.getAttribute('data-until'));
     if (!isNaN(t) && now > t) el.hidden = true;
   });
-  if (!document.querySelector('.offers .offer[data-until]:not([hidden])')){
+  if (!document.querySelector('.offers .offer:not([hidden]):not(#shopEmpty)')){
     document.getElementById('shopEmpty').hidden = false;
   }
 
