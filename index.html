@@ -1,69 +1,670 @@
-<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Grok Bot 教學（非官方）</title><meta name="description" content="從第一個任務開始，再把做順的事變成定時例程和多個 Bot 分工。"><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#111;background:#fff radial-gradient(#dedee34d .7px,transparent .7px) 0 0/18px 18px;font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:16px;line-height:1.65}a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid #2868bd;outline-offset:5px}::selection{background:#dceaff}h1,h2,h3,p{margin:0}h2{font-size:26px;line-height:1.4;letter-spacing:-.025em;margin-bottom:22px}h3{text-wrap:balance;font-size:17px;line-height:1.5;font-weight:750}p{color:#5d5d65;font-size:15px}.wrap{width:min(1100px,calc(100% - 48px));margin-inline:auto}.nav{position:fixed;z-index:10;top:18px;left:50%;transform:translateX(-50%);width:min(1100px,calc(100% - 32px));display:flex;align-items:center;justify-content:space-between;gap:18px;background:#fff;border:1px solid #e8e8eb;border-radius:14px;padding:12px 18px;box-shadow:0 4px 18px #00000006}.brand{font-weight:750;white-space:nowrap;display:flex;align-items:center;gap:10px}.brand:before{content:"";width:15px;height:15px;border-radius:50%;background:#111}.menu{display:flex;gap:27px;font-size:14px;color:#555}.menu a:hover{color:#111;text-decoration:underline;text-underline-offset:5px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border:1px solid #111;border-radius:999px;background:#111;color:white;font-size:14px;font-weight:550;transition:background .2s,transform .2s}.button:hover{background:#333;transform:translateY(-2px)}.nav .button{min-height:38px;padding:7px 17px;font-size:13px}.secondary{background:#fff;color:#111;border-color:#e5e5e9}.secondary:hover{background:#f3f3f3}.hero{text-align:center;padding-top:130px;padding-bottom:100px}.art{position:relative;width:min(540px,100%);height:190px;margin:0 auto 35px}.shape{display:block;position:relative;width:28px;height:28px;background:var(--color,#388ff3);flex-shrink:0}.square{border-radius:7px}.circle{border-radius:50%}.hex{clip-path:polygon(25% 7%,75% 7%,100% 50%,75% 93%,25% 93%,0 50%)}.triangle{clip-path:polygon(50% 3%,100% 94%,0 94%);border-radius:8px}.drop{border-radius:70% 30% 65% 35%;transform:rotate(-45deg)}.capsule{height:17px;border-radius:99px}.cloud{border-radius:44% 47% 37% 45%;transform:rotate(12deg)}.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%;width:65%;height:70%;top:-13%;left:7%}.cloud:after{left:46%;top:16%}/* Keep positioning/floating separate from clipped or rotated bodies. */
-.art{height:200px;pointer-events:none}
-.art .crit{position:absolute;display:block;--float:6px;--period:4s;--phase:0s;--blink:5s;--blink-phase:0s;--eye-w:4px;--eye-h:9px;--gap:6px}
-.art .body{display:block;width:100%;height:100%}
-.art .orb{border-radius:50%;background:#090909}
-.art .c-orb{width:88px;height:88px;left:calc(50% - 44px);top:56px;--float:3px;--period:4.8s;--phase:-1s;--eye-w:9px;--eye-h:22px;--gap:16px;--blink:5.6s;--blink-phase:-.7s}
+<!doctype html>
+<html lang="zh-TW" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>陳執董 edjump | BNC 國際人脈商業建橋網絡</title>
+<meta name="description" content="陳執董 Jump Chen — BNC 國際人脈商業建橋網絡執行董事。幫助台灣企業看見跨境市場的機會。">
+<link rel="canonical" href="https://edjumptw.github.io/me/">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="陳執董 edjump | BNC 國際人脈商業建橋網絡">
+<meta property="og:description" content="幫助台灣企業看見跨境市場的機會。">
+<meta property="og:url" content="https://edjumptw.github.io/me/">
+<meta property="og:image" content="https://edjumptw.github.io/me/avatar-illustration-480.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/jpeg" href="avatar-illustration-480.jpg">
+<meta name="theme-color" content="#ffffff">
+<style>
+/* 與教學站（/me/grokbot/）同一套版面：點點底、白色圓角導覽、黑白膠囊按鈕、粉彩卡片、有眼睛的小 bot。改這裡前先讀 DESIGN.md。 */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:#111;background:#fff radial-gradient(#dedee34d .7px,transparent .7px) 0 0/18px 18px;font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:16px;line-height:1.65}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid #2868bd;outline-offset:5px}
+::selection{background:#dceaff}
+h1,h2,h3,p,ol,ul{margin:0}
+h2{font-size:26px;line-height:1.4;letter-spacing:-.025em}
+h3{text-wrap:balance;font-size:17px;line-height:1.5;font-weight:750}
+p{color:#5d5d65;font-size:15px}
+[data-lang="zh"] .en-text{display:none !important}
+[data-lang="en"] .zh{display:none !important}
+.wrap{width:min(1100px,calc(100% - 48px));margin-inline:auto}
+[id]{scroll-margin-top:110px}
+
+/* 導覽（兩站共用） */
+.nav{position:fixed;z-index:10;top:18px;left:50%;transform:translateX(-50%);width:min(1100px,calc(100% - 32px));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;background:#fff;border:1px solid #e8e8eb;border-radius:14px;padding:12px 18px;box-shadow:0 4px 18px #00000006}
+.brand{font-weight:750;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.brand:before{content:"";width:15px;height:15px;border-radius:50%;background:#111}
+.brand:hover{opacity:.75}
+.menu{display:flex;gap:27px;font-size:14px;color:#555}
+.menu a:hover{color:#111;text-decoration:underline;text-underline-offset:5px}
+.menu a[aria-current]{color:#111;font-weight:650}
+
+/* 按鈕 */
+.button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border:1px solid #111;border-radius:999px;background:#111;color:#fff;font-size:14px;font-weight:550;text-align:center;transition:background .2s,transform .2s}
+.button:hover,.btn:hover{background:#333;transform:translateY(-2px)}
+.nav .button{min-height:38px;padding:7px 17px;font-size:13px}
+.btn.ghost{background:#fff;color:#111;border-color:#e5e5e9}
+.btn.ghost:hover{background:#f3f3f3}
+.btn.wecom{background:#fff;color:#1f6fd8;border-color:#cfe0f7}
+.btn.wecom:hover{background:#f1f6fd}
+.press:active{transform:scale(.97)}
+
+/* 首屏 */
+.hero{text-align:center;padding-top:118px;padding-bottom:30px}
+.topline{display:flex;justify-content:center;margin-bottom:6px}
+.lang{display:inline-flex;gap:2px;padding:3px;border:1px solid #e7e7ec;border-radius:999px;background:#fff}
+.lang button{font:inherit;font-size:12px;font-weight:600;color:#666;background:none;border:0;border-radius:999px;padding:4px 13px;cursor:pointer}
+.lang button[aria-selected="true"]{background:#111;color:#fff}
+.art{position:relative;width:min(540px,100%);height:210px;margin:0 auto 24px;pointer-events:none}
+.avatar{position:absolute;left:calc(50% - 62px);top:40px;width:124px;height:124px;border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 10px 30px #0000001f;background:#f3f3f3}
+.avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.name-en{font-size:13px;font-weight:600;letter-spacing:.06em;color:#70707a;text-transform:uppercase;margin-bottom:6px}
+h1{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1.15;letter-spacing:-.035em}
+.slogan{font-size:21px;font-weight:650;color:#111;margin-top:12px;letter-spacing:-.01em}
+.local-line{font-size:14px;color:#70707a;margin-top:4px}
+.pos{margin:18px auto 0;max-width:600px}
+.pos .role{display:inline-block;font-size:13px;font-weight:650;background:#eaf2ff;color:#1d4f96;border-radius:999px;padding:3px 13px}
+.tagline{font-size:18px;line-height:1.8;margin-top:10px}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero-more{display:inline-block;margin-top:16px;font-size:14px;color:#5d5d65}
+.hero-more b{color:#111;text-decoration:underline;text-underline-offset:4px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:26px auto 0;max-width:760px}
+.chip{font-size:13px;color:#444;background:#fff;border:1px solid #e7e7ec;border-radius:999px;padding:5px 13px}
+.jump{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:34px}
+.jump a{font-size:14px;font-weight:600;background:#f3f3f3;border-radius:999px;padding:8px 18px}
+.jump a:hover{background:#e8e8ea}
+
+/* 有眼睛的小 bot（與教學站同一套） */
+.crit{position:relative;display:block;flex-shrink:0;--float:3px;--period:4.4s;--phase:0s;--blink:5s;--blink-phase:0s;--eye-w:3px;--eye-h:7px;--gap:5px}
+.crit .body{display:block;width:100%;height:100%}
+.shape{display:block;position:relative;width:28px;height:28px;background:var(--color,#388ff3)}
+.square{border-radius:7px}.circle{border-radius:50%}
+.hex{clip-path:polygon(25% 7%,75% 7%,100% 50%,75% 93%,25% 93%,0 50%)}
+.triangle{clip-path:polygon(50% 3%,100% 94%,0 94%);border-radius:8px}
+.drop{border-radius:70% 30% 65% 35%;transform:rotate(-45deg)}
+.capsule{height:17px;border-radius:99px}
+.cloud{border-radius:44% 47% 37% 45%;transform:rotate(12deg)}
+.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%;width:65%;height:70%;top:-13%;left:7%}
+.cloud:after{left:46%;top:16%}
+.art .crit{position:absolute;--float:6px;--period:4s;--eye-w:4px;--eye-h:9px;--gap:6px}
 .art .c-s1{left:6%;top:62px;width:32px;height:34px;--period:3.7s;--phase:-.4s;--blink:4.4s;--blink-phase:-1.2s}
-.art .c-s2{left:29%;top:16px;width:20px;height:29px;--float:5px;--period:4.3s;--phase:-2s;--eye-w:3px;--eye-h:7px;--gap:5px;--blink:5.1s;--blink-phase:-3s}
-.art .c-s3{left:21%;top:150px;width:30px;height:30px;--float:4px;--period:5.2s;--phase:-3s;--eye-w:3.5px;--eye-h:7px;--gap:4px;--blink:4.8s;--blink-phase:-2s}
-.art .c-s4{right:17%;top:48px;width:29px;height:28px;--float:7px;--period:4.6s;--phase:-1.3s;--blink:5.8s;--blink-phase:-4.1s}
-.art .c-s5{right:5%;top:132px;width:33px;height:33px;--float:5px;--period:3.3s;--phase:-2.6s;--blink:4.2s;--blink-phase:-.3s}
-.art .c-s6{right:27%;top:171px;width:29px;height:18px;--float:4px;--period:5.4s;--phase:-4s;--eye-w:3.5px;--eye-h:6px;--gap:6px;--blink:5.3s;--blink-phase:-3.7s}
-.art .eyes{position:absolute;left:50%;top:50%;display:flex;gap:var(--gap);transform:translate(calc(-50% + var(--ex,0px)),calc(-50% + var(--ey,0px)));transition:transform .12s ease-out}
+.art .c-s2{left:27%;top:12px;width:20px;height:29px;--float:5px;--period:4.3s;--phase:-2s;--eye-w:3px;--eye-h:7px;--gap:5px;--blink:5.1s;--blink-phase:-3s}
+.art .c-s3{left:21%;top:160px;width:30px;height:30px;--float:4px;--period:5.2s;--phase:-3s;--eye-w:3.5px;--eye-h:7px;--gap:4px;--blink:4.8s;--blink-phase:-2s}
+.art .c-s4{right:17%;top:30px;width:29px;height:28px;--float:7px;--period:4.6s;--phase:-1.3s;--blink:5.8s;--blink-phase:-4.1s}
+.art .c-s5{right:5%;top:122px;width:33px;height:33px;--float:5px;--period:3.3s;--phase:-2.6s;--blink:4.2s;--blink-phase:-.3s}
+.art .c-s6{right:27%;top:176px;width:29px;height:18px;--float:4px;--period:5.4s;--phase:-4s;--eye-w:3.5px;--eye-h:6px;--gap:6px;--blink:5.3s;--blink-phase:-3.7s}
 .art .c-s2 .eyes{top:55%}
-.art .c-s3 .eyes{top:70%}
-.art .eye{display:block;width:var(--eye-w);height:var(--eye-h);border-radius:50%;background:#fff;transform:rotate(15deg);transform-origin:center}
-.art.is-resting .eyes{transition-duration:.6s}
+.art .c-s3 .eyes,.mini .triangle~.eyes{top:68%}
+.mini{width:28px;height:28px}
+.eyes{position:absolute;left:50%;top:50%;display:flex;gap:var(--gap);transform:translate(calc(-50% + var(--ex,0px)),calc(-50% + var(--ey,0px)));transition:transform .12s ease-out}
+.eye{display:block;width:var(--eye-w);height:var(--eye-h);border-radius:50%;background:#fff;transform:rotate(15deg);transform-origin:center}
+.is-resting .eyes{transition-duration:.6s}
 @keyframes crit-float{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(-1 * var(--float)))}}
 @keyframes crit-blink{0%,94%,98%,100%{transform:rotate(15deg) scaleY(1)}96%{transform:rotate(15deg) scaleY(.1)}}
-@media(prefers-reduced-motion:no-preference){.art .crit{animation:crit-float var(--period) ease-in-out var(--phase) infinite}.art .eye{animation:crit-blink var(--blink) linear var(--blink-phase) infinite}}
-@media(max-width:719px){.art .c-orb{width:76px;height:76px;left:calc(50% - 38px);top:57px}}
-/* Reduced motion disables automatic floating/blinking, retaining user-driven gaze. */
-@media(prefers-reduced-motion:reduce){.art .crit,.art .eye{animation:none}.art .eyes,.art.is-resting .eyes{transition-duration:.05s}}
-h1{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1.2;letter-spacing:-.035em}.hero p{font-size:18px;max-width:570px;margin:20px auto 28px;line-height:1.9}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}section{margin-bottom:82px}[id]{scroll-margin-top:110px}.parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.part{padding:30px 24px 26px;border-radius:18px;min-width:0}.part .shape{margin:3px 5px 30px}.part small{display:block;color:#64646e;font-size:12px;margin-bottom:10px}.part h3{margin-bottom:9px}.part p{font-size:14px;line-height:1.8}.blue{background:#eaf2ff}.orange{background:#fff0e3}.green{background:#e6f8ef}.purple{background:#eeeafd}.requests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.request{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #e7e7ec;border-radius:10px;padding:17px 20px;background:white;font-size:14px;transition:border-color .2s,background .2s}.request:hover{border-color:#a5a5af;background:#fafafa}.arrow{color:#a2a2ae;font-size:20px}.banner{display:flex;align-items:center;justify-content:space-between;gap:28px;background:#f3f3f3;padding:30px 32px;border-radius:20px;margin-bottom:82px}.banner h2{margin-bottom:4px;font-size:24px}.banner .button{flex-shrink:0}.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #e7e7ec;border-radius:20px;background:white}.step{padding:30px 26px}.step+.step{border-left:1px solid #ededf0}.step .shape{width:25px;height:25px;margin:2px 5px 20px}.step small{font-size:12px;color:#70707a;font-variant-numeric:tabular-nums}.step h3{margin:7px 0}.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.role{background:#f3f3f3;border-radius:20px;padding:29px 25px}.role .shape{width:25px;height:25px;margin:4px 6px 22px}.role .capsule{height:16px;margin-bottom:31px}.role h3{margin-bottom:8px}.case{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:16px;padding:22px 12px;border-top:1px solid #e7e7ec;background:#ffffffc9}.case:last-child{border-bottom:1px solid #e7e7ec}.case .number{font-size:12px;color:#70707a;font-variant-numeric:tabular-nums}.case .author{font-size:13px;color:#70707a;white-space:nowrap}a.case:hover{background:#f4f4f6}footer{text-align:center;color:#70707a;font-size:13px;padding:0 24px 45px}@media(max-width:1000px){.menu{gap:18px}.parts{grid-template-columns:repeat(2,minmax(0,1fr))}.requests{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step:nth-child(3){border-left:0}.step:nth-child(n+3){border-top:1px solid #ededf0}}@media(max-width:719px){.wrap{width:calc(100% - 40px)}.nav{top:12px;padding:11px 13px;gap:10px}.brand{font-size:14px;gap:8px}.brand:before{width:13px;height:13px}.nav .button{font-size:12px;padding:7px 12px;min-height:36px}.menu{display:none}.hero{padding-top:132px;padding-bottom:78px}.art{height:190px;margin-bottom:38px}.hero p{font-size:16px;margin:22px auto 28px;max-width:330px}.hero h1{font-size:40px}.parts,.requests,.roles{grid-template-columns:1fr}.part{padding:30px 25px}.part .shape{margin-bottom:28px}.part h3{font-size:18px}.part p{font-size:15px}.part small{font-size:12px}h2{font-size:23px;margin-bottom:20px}section{margin-bottom:62px}.banner{align-items:flex-start;flex-direction:column;padding:28px 24px;margin-bottom:62px;gap:22px}.banner h2{font-size:23px}.step{padding:25px 18px}.step p{font-size:14px}.role{padding:28px 25px}.case{grid-template-columns:24px minmax(0,1fr);gap:10px;padding:20px 10px}.case .author{grid-column:2}.case .number{align-self:start;padding-top:3px}footer{font-size:12px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}.button:hover{transform:none}}.about-link{font-size:14px;color:#555;white-space:nowrap}.about-link:hover{color:#111;text-decoration:underline;text-underline-offset:5px}@media(max-width:719px){.about-link{font-size:12px}}.nav-links{display:flex;align-items:center;gap:27px}</style></head><body><header class="nav"><span class="brand">Grok Bot 教學</span><div class="nav-links"><nav class="menu" aria-label="主要導覽"><a href="#part-1">基礎手冊</a><a href="#cases">實戰案例</a><a href="#part-3">進階</a><a href="#part-4">團隊篇</a></nav><a class="about-link" href="personal.html">關於我</a></div><a class="button " href="https://line.me/ti/g2/7qQim1WtxNfE2pEp_WWH5THJNdgmu-qiC3qByg" target="_blank" rel="noopener">加入 LINE 社群</a></header><main class="wrap"><div class="hero"><div class="art" aria-hidden="true"><span class="crit c-orb"><span class="body orb"></span><span class="eyes"><i class="eye"></i><i class="eye"></i></span></span><span class="crit c-s1"><span class="body shape square" style="--color:#388ff3"></span><span class="eyes"><i class="eye"></i><i class="eye"></i></span></span><span class="crit c-s2"><span class="body shape drop" style="--color:#f58a1d"></span><span class="eyes"><i class="eye"></i><i class="eye"></i></span></span><span class="crit c-s3"><span class="body shape triangle" style="--color:#f2b51d"></span><span class="eyes"><i class="eye"></i><i class="eye"></i></span></span><span class="crit c-s4"><span class="body shape cloud" style="--color:#dc50b5"></span><span class="eyes"><i class="eye"></i><i class="eye"></i></span></span><span class="crit c-s5"><span class="body shape hex" style="--color:#32c98b"></span><span class="eyes"><i class="eye"></i><i class="eye"></i></span></span><span class="crit c-s6"><span class="body shape capsule" style="--color:#8855ef"></span><span class="eyes"><i class="eye"></i><i class="eye"></i></span></span></div><h1>Grok Bot 教學</h1><p>從第一個任務開始，<br>再把做順的事變成定時例程和多個 Bot 分工。</p><div class="actions"><a class="button " href="part1/01-what-is.html">從第 1 章開始</a><a class="button secondary" href="#cases">看實戰案例</a></div></div><section id="parts"><h2>四個部分，按需查看</h2><div class="parts"><a class="part blue" id="part-1" href="part1/01-what-is.html"><span class="shape square " style="--color:#388ff3" aria-hidden="true"></span><small>第一篇 · 第 1–6 章</small><h3>基礎手冊：快速上手</h3><p>Grok Bot 是什麼、方案與訂閱、安裝與台灣時區設定、交代任務、記憶與例程、額度與安全。</p></a><a class="part orange" id="part-2" href="part2/07-marketplace.html"><span class="shape cloud " style="--color:#f58a1d" aria-hidden="true"></span><small>第二篇 · 第 7–10 章</small><h3>實戰案例：場景參考</h3><p>模板市集怎麼挑、自媒體與內容、X 經營、一人公司。</p></a><a class="part green" id="part-3" href="part3/11-multi-bot.html"><span class="shape hex " style="--color:#32c98b" aria-hidden="true"></span><small>第三篇 · 第 11–13 章</small><h3>進階篇：自動化與多 Bot 協作</h3><p>多 Bot 分工、定時自動化、接入 LINE。</p></a><a class="part purple" id="part-4" href="part4/14-team.html"><span class="shape triangle " style="--color:#8855ef" aria-hidden="true"></span><small>第四篇 · 第 14–16 章</small><h3>團隊篇：按崗位組建 AI 團隊</h3><p>1 董秘＋4 部門＋7 專員、從 56 個職位挑出 12 個、常見問題。</p></a></div></section><section><h2>你想用它做什麼？</h2><div class="requests"><a class="request" href="part1/04-handoff.html"><span>安裝好並跑通第一個任務</span><span class="arrow" aria-hidden="true">→</span></a><a class="request" href="part3/12-automation.html"><span>每天早上自動收到一份簡報</span><span class="arrow" aria-hidden="true">→</span></a><a class="request" href="part1/06-usage-safety.html"><span>額度怎麼安排</span><span class="arrow" aria-hidden="true">→</span></a><a class="request" href="part3/11-multi-bot.html"><span>讓多個 Bot 分工協作</span><span class="arrow" aria-hidden="true">→</span></a><a class="request" href="part2/07-marketplace.html"><span>模板市集怎麼挑</span><span class="arrow" aria-hidden="true">→</span></a><a class="request" href="part2/10-solo.html"><span>一人公司怎麼組 AI 團隊</span><span class="arrow" aria-hidden="true">→</span></a></div></section><aside class="banner"><div><h2>加入陳執董的商業社群</h2><p>看教學卡住了，或想領免費的繁體中文 AI 員工模板，到 LINE 社群找我們。</p></div><a class="button " href="https://line.me/ti/g2/7qQim1WtxNfE2pEp_WWH5THJNdgmu-qiC3qByg" target="_blank" rel="noopener">加入 LINE 社群</a></aside><section><h2>從單次跑通到日常自動化</h2><div class="steps"><article class="step"><span class="shape circle " style="--color:#111" aria-hidden="true"></span><small>01</small><h3>任務</h3><p>交代清楚目標和交付結果</p></article><article class="step"><span class="shape cloud " style="--color:#f58a1d" aria-hidden="true"></span><small>02</small><h3>調整</h3><p>磨合一兩輪，讓 Bot 記住你的要求</p></article><article class="step"><span class="shape square " style="--color:#32c98b" aria-hidden="true"></span><small>03</small><h3>例程</h3><p>存成技能，定時自動執行</p></article><article class="step"><span class="shape cloud " style="--color:#8855ef" aria-hidden="true"></span><small>04</small><h3>團隊</h3><p>拆給專職 Bot，由主 Bot 派活和檢查</p></article></div></section><section id="roles"><h2>按角色查看</h2><div class="roles"><article class="role"><span class="shape cloud " style="--color:#ed4943" aria-hidden="true"></span><h3>內容創作者</h3><p>找選題、寫初稿、做配圖，發布前由你過目。</p></article><article class="role"><span class="shape capsule " style="--color:#388ff3" aria-hidden="true"></span><h3>自媒體經營</h3><p>排好每週發文節奏，留言互動也有人先接。</p></article><article class="role"><span class="shape drop " style="--color:#f4ac24" aria-hidden="true"></span><h3>業務與銷售</h3><p>整理潛在客戶、起草開發信，確認後才寄出。</p></article><article class="role"><span class="shape square " style="--color:#26baa1" aria-hidden="true"></span><h3>一人公司</h3><p>一個人帶一支 AI 團隊，把日常雜事分出去。</p></article><article class="role"><span class="shape cloud " style="--color:#dc50b5" aria-hidden="true"></span><h3>台灣老闆</h3><p>用繁體中文和台灣時區，把行事曆與信件交給 Bot 盯。</p></article><article class="role"><span class="shape hex " style="--color:#111" aria-hidden="true"></span><h3>團隊管理者</h3><p>替每個崗位配專職 Bot，誰做什麼、做到哪都看得到。</p></article></div></section><section id="cases"><h2>實戰案例</h2><div class="cases"><a class="case" href="https://edjumptw.github.io/grok-bot-guide/" target="_blank" rel="noopener"><span class="number">01</span><span>用「1 董秘＋4 部門＋7 專員」打造 12 人 AI 團隊</span><span class="author">陳執董</span></a><a class="case" href="part2/07-marketplace.html"><span class="number">02</span><span>Grok Bot 模板市集怎麼挑、怎麼避坑</span><span class="author">陳執董</span></a><a class="case" href="part1/04-handoff.html"><span class="number">03</span><span>新手第一天就能跑通的安全練習（Gmail＋行事曆）</span><span class="author">陳執董</span></a></div></section></main><footer>本站是非官方的 Grok Bot 教學，與官方沒有隸屬關係。</footer><script>
-(() => {
-  const art = document.querySelector('.art');
-  const characters = [...art.querySelectorAll('.crit')];
-  let pointer = null;
-  let frame = 0;
-  function update() {
+@media(prefers-reduced-motion:no-preference){.crit{animation:crit-float var(--period) ease-in-out var(--phase) infinite}.eye{animation:crit-blink var(--blink) linear var(--blink-phase) infinite}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.crit,.eye{animation:none}.eyes,.is-resting .eyes{transition-duration:.05s}.button,.btn{transition:none}.button:hover,.btn:hover{transform:none}}
+
+/* 區段 */
+.sec{margin-top:82px}
+.sec-head{margin-bottom:22px}
+.sec-lede{margin-top:8px;max-width:720px}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:#555;background:#f1f1f3;border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:2px}
+
+/* 我在做的三件事（同教學站四篇卡片） */
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;padding:0}
+.part{padding:28px 24px 26px;border-radius:18px;min-width:0}
+.part .mini{margin:3px 5px 26px}
+.part small{display:block;color:#64646e;font-size:12px;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.part h3{margin-bottom:6px}
+.part p{font-size:14px;line-height:1.8}
+.blue{background:#eaf2ff}.orange{background:#fff0e3}.green{background:#e6f8ef}.purple{background:#eeeafd}
+
+/* 課程與報名 */
+.offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.offer{border-radius:20px;padding:28px 26px;display:flex;flex-direction:column;background:#eaf2ff}
+.offer[hidden]{display:none}
+.offers>.offer:nth-child(2){background:#fff0e3}
+.offers>.offer:nth-child(3){background:#e6f8ef}
+.offers>.offer:nth-child(4),.offers>.offer:nth-child(5){background:#eeeafd}
+.offer.is-wide{grid-column:1/-1}
+.offer-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px}
+.offer-meta .tag{margin:0;background:#fff;color:#111}
+.offer-host{font-size:12px;color:#64646e}
+.offer-title{font-size:21px;letter-spacing:-.015em}
+.offer-when{font-size:14px;color:#111;font-weight:600;margin-top:4px}
+.offer-desc{margin-top:10px}
+.price{list-style:none;padding:0;margin-top:16px;background:#ffffffb3;border-radius:12px}
+.price li{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;font-size:14px;color:#444}
+.price li+li{border-top:1px solid #0000000d}
+.price li[hidden]{display:none}
+.price b{color:#111;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price li.main b{font-size:17px}
+.offer-fine{font-size:12px;color:#64646e;margin-top:12px;line-height:1.7}
+.offer-act{margin-top:auto;padding-top:20px}
+
+/* 清單（同教學站案例列表與問題列） */
+.group{background:#fff;border:1px solid #e7e7ec;border-radius:20px;overflow:hidden}
+.row,.cta{display:flex;align-items:center;gap:16px;padding:18px 22px}
+.group>*+*{border-top:1px solid #ededf0}
+a.row{transition:background .2s}
+a.row:hover{background:#fafafa}
+.row-body,.cta-body{flex:1;min-width:0}
+.row-title,.cta-title{font-weight:650;font-size:15px}
+.row-desc,.cta-desc{color:#5d5d65;font-size:14px;margin-top:2px}
+.row-meta{font-size:12px;color:#70707a;white-space:nowrap}
+.chev:after{content:"→";color:#a2a2ae;font-size:20px}
+.cta .btn{min-height:40px;padding:7px 18px;font-size:13px;flex-shrink:0}
+.logo{width:28px;height:28px;flex:none}
+.logo-lg{width:36px;height:36px}
+.grid2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.tile{display:flex;align-items:center;gap:12px;border:1px solid #e7e7ec;border-radius:12px;padding:15px 18px;background:#fff;font-size:14px;font-weight:600;transition:border-color .2s,background .2s}
+.tile:hover{border-color:#a5a5af;background:#fafafa}
+
+/* 關於我：展開 */
+.disc{background:#fff;border:1px solid #e7e7ec;border-radius:20px;overflow:hidden}
+.disc-btn{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;cursor:pointer}
+.disc-btn:focus-visible{outline:3px solid #2868bd;outline-offset:-3px}
+.disc-label{display:block;font-weight:700;font-size:17px}
+.disc-hint{display:block;font-size:13px;color:#70707a;margin-top:2px}
+.disc-icon{width:30px;height:30px;border-radius:50%;background:#f3f3f3;flex:none;position:relative;transition:transform .3s}
+.disc-icon:after{content:"";position:absolute;left:10px;top:9px;width:8px;height:8px;border-right:2px solid #111;border-bottom:2px solid #111;transform:rotate(45deg)}
+.disc.open .disc-icon{transform:rotate(180deg)}
+.disc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.disc.open .disc-panel{grid-template-rows:1fr}
+.disc-inner{overflow:hidden;min-height:0;padding:0 24px}
+.disc.open .disc-inner{padding-bottom:12px}
+.blk{border-top:1px solid #ededf0;padding:18px 0}
+.blk-label{font-size:12px;font-weight:650;letter-spacing:.04em;color:#70707a;margin-bottom:8px}
+.item{font-size:15px;padding:4px 0}
+.item-note{display:block;font-size:13px;color:#70707a;line-height:1.7;margin-top:2px}
+
+/* 我可以怎麼幫你（同教學站社群橫幅） */
+.band{background:#f3f3f3;border-radius:20px;padding:32px}
+.band .group{margin-top:18px}
+.help-cta{margin-bottom:4px}
+.hint{display:block;margin-top:16px;font-size:14px;color:#5d5d65}
+.hint b{color:#111;text-decoration:underline;text-underline-offset:4px}
+
+/* 頁尾 */
+.footer{text-align:center;color:#70707a;font-size:13px;padding:70px 0 45px}
+.top-link{display:inline-block;font-size:13px;font-weight:600;color:#111;background:#f3f3f3;border-radius:999px;padding:7px 16px;margin-bottom:18px}
+.footer-brand{font-weight:650;color:#111}
+
+@media(max-width:1000px){.menu{gap:18px}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:719px){
+.wrap{width:calc(100% - 40px)}
+.nav{top:12px;padding:11px 13px;gap:10px;row-gap:9px}
+.brand{font-size:14px;gap:8px}.brand:before{width:13px;height:13px}
+.nav .button{font-size:12px;padding:7px 12px;min-height:36px}
+.menu{order:3;width:100%;gap:22px;font-size:13px;padding-top:9px;border-top:1px solid #efeff2}
+.hero{padding-top:136px}
+.art{height:200px}
+.slogan{font-size:19px}
+.tagline{font-size:16px}
+.actions .btn{width:100%}
+.parts,.offers{grid-template-columns:1fr}
+h2{font-size:23px}
+.sec{margin-top:62px}
+.offer{padding:26px 22px}
+.row,.cta{padding:16px 18px;gap:12px}
+.cta{flex-wrap:wrap}
+.band{padding:26px 20px}
+.disc-btn{padding:20px}
+.disc-inner{padding:0 20px}
+}
+</style>
+</head>
+<body id="top">
+<header class="nav"><a class="brand" href="/me/">陳執董</a><nav class="menu" aria-label="主要導覽"><a href="/me/grokbot/">Grok Bot 教學</a><a href="https://edjumptw.github.io/boss-ai/" target="_blank" rel="noopener" data-until="2026-12-27T23:59:59+08:00">12/30 工作坊</a><a href="/me/" aria-current="page">關於我</a></nav><a class="button" href="https://line.me/ti/g2/7qQim1WtxNfE2pEp_WWH5THJNdgmu-qiC3qByg" target="_blank" rel="noopener">加入 LINE 社群</a></header>
+<main class="wrap">
+<div class="hero"><div class="topline"><div class="seg seg-2 lang" id="langSeg" role="tablist" aria-label="語言 Language">
+     <button type="button" class="press" role="tab" aria-selected="true"  data-lang-set="zh">中文</button>
+     <button type="button" class="press" role="tab" aria-selected="false" data-lang-set="en">EN</button>
+   </div></div><div class="art"><span class="avatar"><img fetchpriority="high" decoding="async" src="avatar-illustration-480.jpg" width="120" height="120" alt="陳執董 Jump Chen"></span><span class="crit c-s1" aria-hidden="true"><span class="body shape square" style="--color:#388ff3"></span><span class="eyes"><i class="eye"></i><i class="eye"></i></span></span><span class="crit c-s2" aria-hidden="true"><span class="body shape drop" style="--color:#f58a1d"></span><span class="eyes"><i class="eye"></i><i class="eye"></i></span></span><span class="crit c-s3" aria-hidden="true"><span class="body shape triangle" style="--color:#f2b51d"></span><span class="eyes"><i class="eye"></i><i class="eye"></i></span></span><span class="crit c-s4" aria-hidden="true"><span class="body shape cloud" style="--color:#dc50b5"></span><span class="eyes"><i class="eye"></i><i class="eye"></i></span></span><span class="crit c-s5" aria-hidden="true"><span class="body shape hex" style="--color:#32c98b"></span><span class="eyes"><i class="eye"></i><i class="eye"></i></span></span><span class="crit c-s6" aria-hidden="true"><span class="body shape capsule" style="--color:#8855ef"></span><span class="eyes"><i class="eye"></i><i class="eye"></i></span></span></div><div class="name-en">Jump Chen · BNC Executive Director</div><h1 class="name">陳執董 Jump</h1><p class="slogan">
+    <span class="zh">讓人脈變成生意的地方</span>
+    <span class="en-text">Where connections become business</span>
+  </p><p class="local-line">
+    <span class="zh">商業觀察・AI 實作・每月高雄小聚</span>
+    <span class="en-text">Business notes · Hands-on AI · Monthly gatherings in Kaohsiung</span>
+  </p><div class="pos">
+  <div class="role">
+    <span class="zh">跨境商務連結者</span>
+    <span class="en-text">Cross-border Business Connector</span>
+  </div>
+  <p class="tagline">
+    <span class="zh">幫助台灣企業看見跨境市場的機會</span>
+    <span class="en-text">Helping Taiwan see the opportunities across Asian markets.</span>
+  </p>
+  </div><div class="actions">
+    <a class="btn btn-prominent press" href="https://edjumptw.github.io/boss-ai/" target="_blank" rel="noopener" data-until="2026-12-27T23:59:59+08:00"><span class="zh">12/30 高雄｜老闆 AI 工作坊報名</span><span class="en-text">12/30 Kaohsiung · AI Workshop for Business Owners</span></a>
+    <a class="btn ghost press" href="https://line.me/ti/g2/7qQim1WtxNfE2pEp_WWH5THJNdgmu-qiC3qByg" target="_blank" rel="noopener"><span class="zh">加入陳執董的商業社群（LINE）</span><span class="en-text">Join Jump's Business Community (LINE)</span></a>
+  </div><a class="hero-more" href="#shop"><span class="zh">還有其他課程和免費說明會，<b>看全部課程與報名 ↓</b></span><span class="en-text">More courses and free talks — <b>see all courses ↓</b></span></a><div class="chips">
+    <span class="chip"><span class="zh">台灣行銷人協會 理事長</span><span class="en-text">Taiwan Marketers Association President</span></span>
+    <span class="chip"><span class="zh">BNC 執行董事</span><span class="en-text">BNC Executive Director</span></span>
+    <span class="chip"><span class="zh">Podcast 主持人</span><span class="en-text">Podcast Host</span></span>
+    <span class="chip"><span class="zh">高雄大學 IEMBA 碩士</span><span class="en-text">NUK IEMBA Graduate</span></span>
+    <span class="chip"><span class="zh">兩岸孵化推動者</span><span class="en-text">Cross-strait Incubation Advocate</span></span>
+    <span class="chip">JCI · LCI · BNI → BNC</span>
+  </div><nav class="jump" aria-label="頁面導覽">
+      <a class="press" href="#shop"><span class="zh">報名</span><span class="en-text">Courses</span></a>
+      <a class="press" href="#content"><span class="zh">內容</span><span class="en-text">Content</span></a>
+      <a class="press" href="#listen"><span class="zh">收聽</span><span class="en-text">Listen</span></a>
+      <a class="press" href="#about"><span class="zh">關於</span><span class="en-text">About</span></a>
+      <a class="press" href="#connect"><span class="zh">聯繫</span><span class="en-text">Connect</span></a>
+    </nav></div>
+<section class="sec" id="doing"><div class="sec-head"><h2><span class="zh">我在做的三件事</span><span class="en-text">What I'm Working On</span></h2></div><ol class="parts doing" aria-label="我在做的事"><li class="part blue"><span class="crit mini" aria-hidden="true" style="--phase:-0.9s;--blink-phase:-1.4s"><span class="body shape square" style="--color:#388ff3"></span><span class="eyes"><i class="eye"></i><i class="eye"></i></span></span><small>01</small><h3><span class="zh">兩岸商務建橋</span><span class="en-text">Cross-strait business bridging</span></h3><p><span class="zh">BNC 會員、市場考察與對接</span><span class="en-text">BNC membership, market visits and introductions</span></p></li><li class="part orange"><span class="crit mini" aria-hidden="true" style="--phase:-1.8s;--blink-phase:-2.8s"><span class="body shape cloud" style="--color:#f58a1d"></span><span class="eyes"><i class="eye"></i><i class="eye"></i></span></span><small>02</small><h3><span class="zh">老闆的 AI 實作課</span><span class="en-text">Hands-on AI for business owners</span></h3><p><span class="zh">工作坊、實戰營、說明會</span><span class="en-text">Workshops, bootcamps and free online talks</span></p></li><li class="part green"><span class="crit mini" aria-hidden="true" style="--phase:-2.7s;--blink-phase:-4.2s"><span class="body shape hex" style="--color:#32c98b"></span><span class="eyes"><i class="eye"></i><i class="eye"></i></span></span><small>03</small><h3><span class="zh">自媒體與 Podcast</span><span class="en-text">Media & podcast</span></h3><p><span class="zh">陳執董的商業洞察</span><span class="en-text">Business Insight with Jump</span></p></li></ol></section>
+<!-- 課程與報名：每張卡片用 data-until 設下架時間（台北時間），過了就自動隱藏 -->
+  <section class="sec" id="shop">
+    <div class="sec-head"><h2><span class="zh">課程與報名</span><span class="en-text">Courses & Sign-up</span></h2>
+    <p class="sec-lede"><span class="zh">近期可以報名的課程和活動。報名、付款都在各自的報名頁完成。</span><span class="en-text">Upcoming courses and events. Sign-up and payment are handled on each course page.</span></p></div>
+    <div class="sec-body">
+    <div class="offers">
+      <article class="offer is-main" data-until="2026-12-27T23:59:59+08:00">
+        <div class="offer-meta">
+          <span class="tag"><span class="zh">主推・高雄實體</span><span class="en-text">Featured · In person, Kaohsiung</span></span>
+          <span class="offer-host"><span class="zh">國際人脈商業有限公司 主辦</span><span class="en-text">Hosted by International Business Network Co., Ltd.</span></span>
+        </div>
+        <h3 class="offer-title"><span class="zh">老闆 AI 工作坊</span><span class="en-text">AI Workshop for Business Owners</span></h3>
+        <p class="offer-when"><span class="zh">2026/12/30（三）09:00–16:00・限 15 位</span><span class="en-text">Wed 30 Dec 2026 · 09:00–16:00 · 15 seats</span></p>
+        <p class="offer-desc"><span class="zh">給一人公司到 50 人公司、還在親自跑業務、盯進度的老闆。想用 AI，又不想從頭自己摸索。</span><span class="en-text">For owners of 1–50 person companies who still run sales and projects themselves, and want to use AI without figuring it all out alone.</span></p>
+        <ul class="price">
+          <li class="main"><span class="zh">定價</span><span class="en-text">Price</span><b>NT$5,800</b></li>
+          <li><span class="zh">兩人同行或 BNC 會員推薦・每人</span><span class="en-text">Two together, or referred by a BNC member (each)</span><b>NT$4,800</b></li>
+          <li><span class="zh">BNC 會員</span><span class="en-text">BNC members</span><b>NT$3,600</b></li>
+        </ul>
+        <p class="offer-fine"><span class="zh">優惠不疊加・報名至 12/27（日）23:59・12/23（三）前取消全額退費・請自備筆電</span><span class="en-text">Discounts don't combine · Sign up by Sun 27 Dec, 23:59 · Full refund if cancelled before Wed 23 Dec · Bring a laptop</span></p>
+        <div class="offer-act"><a class="btn press" href="https://edjumptw.github.io/boss-ai/" target="_blank" rel="noopener"><span class="zh">我要報名</span><span class="en-text">Sign up</span></a></div>
+      </article>
+      <article class="offer" data-until="2026-12-15T15:30:00+08:00">
+        <div class="offer-meta">
+          <span class="tag"><span class="zh">免費・線上</span><span class="en-text">Free · Online</span></span>
+          <span class="offer-host">Zoom</span>
+        </div>
+        <h3 class="offer-title"><span class="zh">AI 社群獲客免費說明會</span><span class="en-text">Free Talk: AI for Social Selling</span></h3>
+        <p class="offer-when"><span class="zh">2026/12/15（二）14:30–15:30・老闆場</span><span class="en-text">Tue 15 Dec 2026 · 14:30–15:30 · For business owners</span></p>
+        <p class="offer-desc"><span class="zh">想用 AI 做社群、找客源，但還不確定適不適合自己，先花一小時聽聽看。</span><span class="en-text">Curious about using AI to find customers on social media? Spend an hour and see if it fits you.</span></p>
+        <div class="offer-act"><a class="btn ghost press" href="https://edjumptw.github.io/kma-kk/talks/" target="_blank" rel="noopener"><span class="zh">免費報名</span><span class="en-text">Register free</span></a></div>
+      </article>
+      <article class="offer" data-until="2027-01-15T23:59:59+08:00">
+        <div class="offer-meta">
+          <span class="tag"><span class="zh">兩天實體課・高雄場</span><span class="en-text">2-day course · Kaohsiung</span></span>
+          <span class="offer-host"><span class="zh">社團法人高雄市行銷人協會 主辦</span><span class="en-text">Hosted by Kaohsiung City Marketers Association</span></span>
+        </div>
+        <h3 class="offer-title"><span class="zh">AI 社群獲客變現實戰營</span><span class="en-text">AI Social Selling Bootcamp</span></h3>
+        <p class="offer-when"><span class="zh">2027/1/16–17（六、日）09:00–16:00・含午餐</span><span class="en-text">Sat–Sun 16–17 Jan 2027 · 09:00–16:00 · Lunch included</span></p>
+        <p class="offer-desc"><span class="zh">KK 老師講師團隊授課。兩天做出定位片和業配片兩支短影音，帶走 7 天內容排程和 30 天經營計畫。</span><span class="en-text">Taught by KK's instructor team. Make two short videos in two days and leave with a 7-day content schedule and a 30-day plan.</span></p>
+        <ul class="price">
+          <li class="main" data-until="2026-12-19T23:59:59+08:00"><span class="zh">12/19 前報名</span><span class="en-text">Sign up by 19 Dec</span><b>NT$29,800</b></li>
+          <li><span class="zh">定價</span><span class="en-text">Price</span><b>NT$39,800</b></li>
+        </ul>
+        <p class="offer-fine"><span class="zh">價格依距離開課的週數調整，早報名較優惠・協會及協辦單位會員一律享最低價・2 人以上團報至少享次低價</span><span class="en-text">Price depends on how early you sign up · Association members always get the lowest price · Groups of 2+ get at least the second-lowest price</span></p>
+        <div class="offer-act"><a class="btn ghost press" href="https://edjumptw.github.io/kma-kk/" target="_blank" rel="noopener"><span class="zh">看課程與報名</span><span class="en-text">Details & sign-up</span></a></div>
+      </article>
+      <article class="offer is-wide">
+        <div class="offer-meta">
+          <span class="tag"><span class="zh">線上訂閱・隨時加入</span><span class="en-text">Online subscription · Join anytime</span></span>
+        </div>
+        <h3 class="offer-title"><span class="zh">AI × 兩岸資訊訂閱群</span><span class="en-text">AI × Cross-Strait Briefing</span></h3>
+        <p class="offer-desc"><span class="zh">給想掌握 AI 與兩岸重點、又沒時間自己整理的老闆。</span><span class="en-text">For business owners who want the key AI and cross-strait updates without the time to track them.</span></p>
+        <ul class="price">
+          <li class="main"><span class="zh">月費</span><span class="en-text">Monthly</span><b>NT$99</b></li>
+          <li><span class="zh">年費（買 10 個月送 2 個月）</span><span class="en-text">Yearly (12 months for the price of 10)</span><b>NT$990</b></li>
+        </ul>
+        <div class="offer-act"><a class="btn ghost press" href="https://portaly.cc/whbnc" target="_blank" rel="noopener"><span class="zh">訂閱</span><span class="en-text">Subscribe</span></a></div>
+      </article>
+      <div class="offer is-wide" id="shopEmpty" hidden>
+        <h3 class="offer-title"><span class="zh">新課程整理中</span><span class="en-text">New courses coming soon</span></h3>
+        <p class="offer-desc"><span class="zh">加入 LINE 商業社群，開放報名時第一時間通知你。</span><span class="en-text">Join the LINE community to hear as soon as sign-up opens.</span></p>
+        <div class="offer-act"><a class="btn ghost press" href="https://line.me/ti/g2/7qQim1WtxNfE2pEp_WWH5THJNdgmu-qiC3qByg" target="_blank" rel="noopener"><span class="zh">加入 LINE 社群</span><span class="en-text">Join on LINE</span></a></div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- 核心內容 -->
+  <section class="sec" id="content">
+    <div class="sec-head"><h2><span class="zh">核心內容</span><span class="en-text">Content</span></h2></div>
+    <div class="sec-body">
+    <div class="group">
+
+      <a class="row press" href="https://edjumptw.github.io/cross-strait-map/" target="_blank" rel="noopener">
+        <div class="row-body">
+          <div class="row-title">
+            <span class="zh">兩岸市場進入地圖</span><span class="en-text">Cross-Strait Market Map</span>
+            <span class="tag"><span class="zh">互動診斷</span><span class="en-text">Interactive</span></span>
+          </div>
+          <div class="row-desc"><span class="zh">8 個零件一頁看完 · 症狀自我診斷 · 台灣／大陸一人公司比較</span><span class="en-text">8-part framework · Self-diagnosis tool · Taiwan vs mainland OPC guide</span></div>
+        </div>
+        <span class="chev" aria-hidden="true"></span>
+      </a>
+
+      <a class="row press" href="https://edjumptw.github.io/2026events/" target="_blank" rel="noopener">
+        <div class="row-body">
+          <div class="row-title">
+            <span class="zh">陳執董的青年培訓計畫</span><span class="en-text">Jump's Youth Training Programs</span>
+            <span class="tag"><span class="zh">全年總覽</span><span class="en-text">Schedule</span></span>
+          </div>
+          <div class="row-desc"><span class="zh">兩岸青年商務交流 · 培訓考察 · 全年持續更新</span><span class="en-text">Cross-strait youth exchange · Study programs · Updated year-round</span></div>
+        </div>
+        <span class="chev" aria-hidden="true"></span>
+      </a>
+
+      <a class="row press" href="https://edjumptw.firstory.cc/" target="_blank" rel="noopener">
+        <div class="row-body">
+          <div class="row-title">
+            <span class="zh">陳執董的商業洞察</span><span class="en-text">Business Insight with Jump</span>
+            <span class="tag">Podcast</span>
+          </div>
+          <div class="row-desc"><span class="zh">兩岸市場洞察 · 商務建橋方法論 · 跨境實戰案例</span><span class="en-text">Cross-strait market insights · Bridging methodology · Real cases</span></div>
+        </div>
+        <span class="chev" aria-hidden="true"></span>
+      </a>
+
+      <a class="row press" href="https://v.douyin.com/8ZcV79aQhIY/" target="_blank" rel="noopener">
+        <div class="row-body">
+          <div class="row-title">
+            <span class="zh">陳執董跑陸了</span><span class="en-text">Jump Goes to China</span>
+            <span class="tag">抖音</span>
+          </div>
+          <div class="row-desc"><span class="zh">深入青創孵化基地 · 第一手跨界觀察 · 獨家記錄</span><span class="en-text">Inside startup incubators · First-hand observations</span></div>
+        </div>
+        <span class="chev" aria-hidden="true"></span>
+      </a>
+
+      <a class="row press" href="https://www.tiktok.com/@edjump77" target="_blank" rel="noopener">
+        <div class="row-body">
+          <div class="row-title">
+            <span class="zh">短影音 — 台灣</span><span class="en-text">Short Video — Taiwan</span>
+            <span class="tag">TikTok</span>
+          </div>
+          <div class="row-desc">@edjump77 · <span class="zh">自媒體創作者實戰方法論</span><span class="en-text">Personal brand & content methodology</span></div>
+        </div>
+        <span class="chev" aria-hidden="true"></span>
+      </a>
+
+    </div>
+    </div>
+  </section>
+
+  <!-- 收聽平台 -->
+  <section class="sec" id="listen">
+    <div class="sec-head"><h2><span class="zh">收聽平台</span><span class="en-text">Listen On</span></h2></div>
+    <div class="sec-body">
+    <div class="group">
+      <a class="row press" href="https://podcasts.apple.com/podcast/id1501958212" target="_blank" rel="noopener">
+        <svg class="logo logo-lg" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#8B3AEA"/><path d="M12 4C7.58 4 4 7.58 4 12s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8zm0 3c1.38 0 2.5 1.12 2.5 2.5 0 1.06-.66 1.97-1.6 2.34.04.21.1.56.1.56l.5 2.6H10.5l.5-2.6s.06-.35.1-.56C10.16 11.47 9.5 10.56 9.5 9.5 9.5 8.12 10.62 7 12 7zm0 9.5c-1.1 0-2-.22-2-.5s.9-.5 2-.5 2 .22 2 .5-.9.5-2 .5z" fill="#fff"/></svg>
+        <div class="row-body"><div class="row-title">Apple Podcasts</div></div>
+        <span class="row-meta"><span class="zh">最多人收聽</span><span class="en-text">Most listeners</span></span>
+        <span class="chev" aria-hidden="true"></span>
+      </a>
+      <a class="row press" href="https://open.spotify.com/show/2q8ztmPJINwzK8Qj9EKZ4H" target="_blank" rel="noopener">
+        <svg class="logo logo-lg" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="12" fill="#1DB954"/><path d="M16.94 10.66a7.37 7.37 0 00-9.88 0 .75.75 0 001 1.12 5.87 5.87 0 017.87 0 .75.75 0 001-1.12zm-.9 2.4a5.87 5.87 0 00-8.08 0 .63.63 0 00.84.93 4.62 4.62 0 016.4 0 .63.63 0 00.84-.93zm-.88 2.4a3.75 3.75 0 00-5.32 0 .5.5 0 00.7.71 2.75 2.75 0 013.92 0 .5.5 0 00.7-.71z" fill="#fff"/></svg>
+        <div class="row-body"><div class="row-title">Spotify</div></div>
+        <span class="chev" aria-hidden="true"></span>
+      </a>
+    </div>
+
+    <div class="grid2">
+      <a class="tile press" href="https://www.youtube.com/@edjumptw/podcasts" target="_blank" rel="noopener">
+        <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect y="4" width="24" height="16" rx="4.5" fill="#FF0000"/><path d="M10 8.75l5.5 3.25L10 15.25z" fill="#fff"/></svg>
+        YouTube
+      </a>
+      <a class="tile press" href="https://podcast.kkbox.com/channel/8rUx07QiHXLPwut0lT" target="_blank" rel="noopener">
+        <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#009B79"/><text x="3" y="17" font-size="10" fill="#fff" font-weight="bold">KK</text></svg>
+        KKBOX
+      </a>
+      <a class="tile press" href="https://player.soundon.fm/p/d4a6d435-dffa-4a8d-9f96-44e7185b28ae" target="_blank" rel="noopener">
+        <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="12" fill="#FF6B35"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="1.5" fill="#fff"/></svg>
+        SoundOn
+      </a>
+      <a class="tile press" href="https://www.mbplayer.com/podcast/597968" target="_blank" rel="noopener">
+        <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#1A1A2E"/><text x="3" y="17" font-size="10" fill="#E94560" font-weight="bold">MB</text></svg>
+        MixerBox
+      </a>
+    </div>
+    </div>
+  </section>
+
+  <!-- 關於我 -->
+  <section class="sec" id="about">
+    <div class="sec-head"><h2><span class="zh">關於我</span><span class="en-text">About</span></h2></div>
+    <div class="sec-body">
+    <div class="disc">
+      <button type="button" class="disc-btn press" id="discBtn" aria-expanded="false" aria-controls="discPanel">
+        <span>
+          <span class="disc-label"><span class="zh">看更多你不知道的 Jump</span><span class="en-text">Discover the Jump You Never Knew</span></span>
+          <span class="disc-hint"><span class="zh">現職 · 學歷 · 商務經歷 · 榮譽 · 認證</span><span class="en-text">Roles · Education · Experience · Honours · Certifications</span></span>
+        </span>
+        <span class="disc-icon" id="discIcon" aria-hidden="true"></span>
+      </button>
+
+      <div class="disc-panel" id="discPanel" role="region" aria-labelledby="discBtn">
+        <div class="disc-inner" id="discInner">
+
+          <div class="blk">
+            <div class="blk-label"><span class="zh">現職</span><span class="en-text">Current Roles</span></div>
+            <div class="item"><span class="zh">國際人脈商業有限公司（台灣）· 執行董事</span><span class="en-text">International Business Network Co., Ltd. (Taiwan) · Executive Director</span></div>
+            <div class="item"><span class="zh">建橋雲智科技有限公司（武漢、廈門、成都）· 執行董事</span><span class="en-text">Bridge Cloud Intelligence Technology Co., Ltd. (Wuhan, Xiamen & Chengdu) · Executive Director</span></div>
+          </div>
+
+          <div class="blk">
+            <div class="blk-label"><span class="zh">學歷</span><span class="en-text">Education</span></div>
+            <div class="item"><span class="zh">國立高雄大學 國際高階經營管理碩士（IEMBA）· 2012</span><span class="en-text">National University of Kaohsiung · IEMBA · 2012</span></div>
+          </div>
+
+          <div class="blk">
+            <div class="blk-label"><span class="zh">商務經歷</span><span class="en-text">Business Experience</span></div>
+            <div class="item">
+              <span class="zh">BNI 高雄南區 · 執行董事　2016–2022</span><span class="en-text">BNI Kaohsiung South · Executive Director　2016–2022</span>
+              <span class="item-note zh">2012 年成為高雄第一位 BNI 會員，從零開始把 BNI 帶進高雄，會員期間共同建立富樂、富恩、富新、富達四個分會；擔任董事顧問期間獨自建立富盛分會；2016 年正式簽約成為 BNI 執行董事</span>
+              <span class="item-note en-text">In 2012, became the first BNI member in Kaohsiung and brought BNI to the city from scratch. Co-founded 4 chapters as a member and independently founded 1 as Director Consultant. Signed as BNI Executive Director in 2016.</span>
+            </div>
+            <div class="item">
+              <span class="zh">JCI 亞太地區發展委員會 · 委員　2012–2013</span><span class="en-text">JCI Asia Pacific Development Committee · Member　2012–2013</span>
+              <span class="item-note zh">Junior Chamber International，建立國際視野與跨國組織運作能力</span>
+              <span class="item-note en-text">Junior Chamber International — built international perspective and cross-border organizational skills.</span>
+            </div>
+            <div class="item">
+              <span class="zh">高雄市高大精英國際獅子會 · 會長　2014–2015</span><span class="en-text">Kaohsiung National University Elite Lions Club · President　2014–2015</span>
+              <span class="item-note zh">深化在地社群領導與服務型組織經營思維</span>
+              <span class="item-note en-text">Deepened community leadership and service-oriented organizational management.</span>
+            </div>
+            <div class="item">
+              <span class="zh">ADPMO 網路行銷 · 品牌總監　2010–2016</span><span class="en-text">ADPMO Digital Marketing · Brand Director　2010–2016</span>
+              <span class="item-note zh">數位行銷、品牌塑造、Facebook & Google 廣告代理</span>
+              <span class="item-note en-text">Digital marketing, brand building, Facebook & Google advertising.</span>
+            </div>
+          </div>
+
+          <div class="blk">
+            <div class="blk-label"><span class="zh">創會 / 理事長</span><span class="en-text">Founding & Leadership</span></div>
+            <div class="item"><span class="zh">台灣行銷人協會 · 創會理事長　2016 至今</span><span class="en-text">Taiwan Marketers Association · Founding President · 2016–Present</span></div>
+            <div class="item"><span class="zh">社團法人高雄市行銷人協會 · 理事長　2024 至今</span><span class="en-text">Kaohsiung City Marketers Association (Incorporated) · President · 2024–Present</span></div>
+          </div>
+
+          <div class="blk">
+            <div class="blk-label"><span class="zh">榮譽</span><span class="en-text">Awards & Honours</span></div>
+            <div class="item"><span class="zh">2025 成都·大灣區台青創業引領人</span><span class="en-text">2025 Chengdu · Greater Bay Area Taiwan Youth Entrepreneurship Leader</span></div>
+            <div class="item"><span class="zh">武漢「金銀湖杯」第十一屆海峽兩岸青年創新創業大賽</span><span class="en-text">Wuhan "Jinyinhu Cup" 11th Cross-strait Youth Innovation & Entrepreneurship Competition</span></div>
+            <div class="item"><span class="zh">成都·兩岸眾城台灣青年城市發展聯盟 高雄代表</span><span class="en-text">Chengdu Cross-strait City Alliance · Kaohsiung City Representative</span></div>
+          </div>
+
+          <div class="blk">
+            <div class="blk-label"><span class="zh">認證</span><span class="en-text">Certifications</span></div>
+            <div class="item">SGS ISO 14064-1:2018 Internal Verifier</div>
+            <div class="item"><span class="zh">Google AI 技術輔助高效廣告認證 / 購物廣告認證</span><span class="en-text">Google AI-Powered Performance Ads Certification / Shopping Ads Certification</span></div>
+            <div class="item"><span class="zh">勞動部 CAP 訓練品質系統認證 · TTQS 訓練稽核管理師</span><span class="en-text">Ministry of Labor CAP Certification · TTQS Training Audit Manager</span></div>
+            <div class="item"><span class="zh">高雄市政府青年局 新媒體行銷管理師認證</span><span class="en-text">Kaohsiung City Government Youth Bureau · New Media Marketing Manager Certification</span></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- 我可以怎麼幫你 -->
+  <section class="sec band" id="help">
+    <div class="sec-head"><h2><span class="zh">我可以怎麼幫你</span><span class="en-text">How I Can Help</span></h2>
+    <p class="sec-lede"><span class="zh">這些年在台灣帶商會、在武漢自己開公司，最常被問的都是同一件事：想往大陸走，第一步該找誰、該怎麼走。如果你也正在想這件事，從下面任何一個開始聊都可以。</span><span class="en-text">After years of running business chapters in Taiwan and my own company in Wuhan, the question I hear most is: where do I start with the mainland market? If that's on your mind too, start with any of these.</span></p></div>
+    <div class="sec-body">
+    <div class="cta-entry help-cta">
+      <a class="btn btn-prominent press" href="https://line.me/ti/g2/7qQim1WtxNfE2pEp_WWH5THJNdgmu-qiC3qByg" target="_blank" rel="noopener"><span class="zh">加入陳執董的商業社群（LINE）</span><span class="en-text">Join Jump's Business Community (LINE)</span></a>
+    </div>
+    <div class="group">
+      <a class="row press" href="https://lin.ee/8H1uS3c" target="_blank" rel="noopener">
+        <div class="row-body">
+          <div class="row-title"><span class="zh">BNC 建橋商務社群</span><span class="en-text">BNC Business Bridge Community</span></div>
+          <div class="row-desc"><span class="zh">一群想跨足兩岸市場的企業主，固定交流、互相引薦，也一起到大陸看市場</span><span class="en-text">Business owners looking across the Strait — regular exchange, referrals, and market visits together</span></div>
+        </div>
+        <span class="chev" aria-hidden="true"></span>
+      </a>
+      <a class="row press" href="https://lin.ee/8H1uS3c" target="_blank" rel="noopener">
+        <div class="row-body">
+          <div class="row-title"><span class="zh">一對一請益</span><span class="en-text">One-on-One Advice</span></div>
+          <div class="row-desc"><span class="zh">把你的生意和卡住的地方告訴我，我用自己在兩岸實際經營的經驗給你建議</span><span class="en-text">Tell me about your business and where you're stuck; I'll share what I've learned operating on both sides</span></div>
+        </div>
+        <span class="chev" aria-hidden="true"></span>
+      </a>
+      <a class="row press" href="https://lin.ee/8H1uS3c" target="_blank" rel="noopener">
+        <div class="row-body">
+          <div class="row-title"><span class="zh">Podcast 品牌合作</span><span class="en-text">Podcast Partnership</span></div>
+          <div class="row-desc"><span class="zh">在「陳執董的商業洞察」聊你的品牌故事，或在節目裡被更多人認識</span><span class="en-text">Share your brand story on Business Insight with Jump, or reach its listeners</span></div>
+        </div>
+        <span class="chev" aria-hidden="true"></span>
+      </a>
+    </div>
+    <a class="hint" href="https://edjumptw.github.io/cross-strait-map/#diagnose" target="_blank" rel="noopener"><span class="zh">還不確定從哪裡開始？<b>先做免費的兩岸市場診斷 →</b> 把結果傳給我，我親自回你。</span><span class="en-text">Not sure where to start? <b>Take the free market diagnosis →</b> and send me your result.</span></a>
+    </div>
+  </section>
+
+  <!-- 連結我 -->
+  <section class="sec" id="connect">
+    <div class="sec-head"><h2><span class="zh">連結我</span><span class="en-text">Connect</span></h2></div>
+    <div class="sec-body">
+
+    <div class="group">
+      <a class="row press" href="https://line.me/ti/g2/7qQim1WtxNfE2pEp_WWH5THJNdgmu-qiC3qByg" target="_blank" rel="noopener">
+        <svg class="logo logo-lg" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#06C755"/><path d="M12 5.6c-3.7 0-6.7 2.4-6.7 5.4 0 2.7 2.4 4.9 5.6 5.3.22.05.52.15.6.34.07.17.04.44.02.61l-.1.58c-.03.17-.14.67.59.37.73-.31 3.9-2.3 5.32-3.94 1-1.08 1.4-2.2 1.4-3.26 0-3-3-5.4-6.7-5.4z" fill="#fff"/></svg>
+        <div class="row-body">
+          <div class="row-title"><span class="zh">陳執董｜商業社群</span><span class="en-text">Jump's Business Community</span></div>
+          <div class="row-desc"><span class="zh">LINE 社群 · 兩岸商務討論 · 經驗分享</span><span class="en-text">LINE Community · Cross-strait business discussion · Experience sharing</span></div>
+        </div>
+        <span class="chev" aria-hidden="true"></span>
+      </a>
+
+      <div class="cta">
+        <div class="cta-body">
+          <div class="cta-title"><span class="zh">跟我聊聊你的情況</span><span class="en-text">Tell Me About Your Business</span></div>
+          <div class="cta-desc"><span class="zh">BNC 商務社群 · 一對一請益 · Podcast 來賓與合作</span><span class="en-text">BNC community · 1-on-1 advice · Podcast guest & partnership</span></div>
+        </div>
+        <a class="btn press" href="https://lin.ee/8H1uS3c" target="_blank" rel="noopener"><span class="zh">加入 LINE</span><span class="en-text">Add LINE</span></a>
+      </div>
+
+      <div class="cta">
+        <div class="cta-body">
+          <div class="cta-title"><span class="zh">聽眾留言</span><span class="en-text">Leave a Message</span></div>
+          <div class="cta-desc"><span class="zh">想法 · 回饋 · 合作提案</span><span class="en-text">Ideas · Feedback · Collaboration</span></div>
+        </div>
+        <a class="btn ghost press" href="https://lin.ee/8H1uS3c" target="_blank" rel="noopener"><span class="zh">加入 LINE</span><span class="en-text">Add LINE</span></a>
+      </div>
+
+      <div class="cta">
+        <div class="cta-body">
+          <div class="cta-title"><span class="zh">大陸地區諮詢</span><span class="en-text">Mainland China Enquiry</span></div>
+          <div class="cta-desc"><span class="zh">企業微信 · 商務合作 · 活動報名</span><span class="en-text">WeCom · Business cooperation · Event enquiry</span></div>
+        </div>
+        <a class="btn wecom press" href="wecom.html"><span class="zh">加企業微信</span><span class="en-text">Add WeCom</span></a>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <a class="tile press" href="https://www.instagram.com/edjumptw" target="_blank" rel="noopener">
+        <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="ig" cx="30%" cy="107%" r="150%"><stop offset="0%" stop-color="#fdf497"/><stop offset="5%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#ig)"/><rect x="6" y="6" width="12" height="12" rx="3.5" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="12" cy="12" r="3" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="16.2" cy="7.8" r=".8" fill="#fff"/></svg>
+        Instagram
+      </a>
+      <a class="tile press" href="https://www.facebook.com/EDjumptw" target="_blank" rel="noopener">
+        <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#1877F2"/><path d="M13.5 8h2V5.5h-2C12 5.5 10.5 7 10.5 8.5V10H9v2.5h1.5V19h2.5v-6.5H15l.5-2.5h-2.5V8.5c0-.28.22-.5.5-.5z" fill="#fff"/></svg>
+        Facebook
+      </a>
+      <a class="tile press" href="https://www.tiktok.com/@edjump77" target="_blank" rel="noopener">
+        <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#010101"/><path d="M16 7.5a3.5 3.5 0 003.5 3.5v2A5.5 5.5 0 0114 7.5h2zm-2 1v9a3 3 0 01-3 3 3 3 0 01-3-3 3 3 0 013-3v2a1 1 0 00-1 1 1 1 0 001 1 1 1 0 001-1V8.5h2z" fill="#fff"/></svg>
+        TikTok
+      </a>
+    </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <a class="top-link press" href="#top" id="topLink"><span class="zh">回到頂端</span><span class="en-text">Back to top</span></a>
+    <div class="footer-brand"><span class="zh">陳執董的商業洞察</span><span class="en-text">Business Insight with Jump</span></div>
+    <div class="footer-copy">© 2026 edjumptw · All Rights Reserved</div>
+  </footer>
+</main>
+<script>
+(function(){
+  'use strict';
+  /* 課程下架：過了 data-until（台北時間）就隱藏；全部下架時顯示「新課程整理中」 */
+  var now = Date.now();
+  document.querySelectorAll('[data-until]').forEach(function(el){
+    var t = Date.parse(el.getAttribute('data-until'));
+    if (!isNaN(t) && now > t) el.hidden = true;
+  });
+  if (!document.querySelector('.offers .offer:not([hidden]):not(#shopEmpty)')){
+    document.getElementById('shopEmpty').hidden = false;
+  }
+
+  /* 語言切換 */
+  var langBtns = document.querySelectorAll('[data-lang-set]');
+  langBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var lang = btn.getAttribute('data-lang-set');
+      document.documentElement.setAttribute('data-lang', lang);
+      document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'zh-TW');
+      langBtns.forEach(function(b){ b.setAttribute('aria-selected', b === btn ? 'true' : 'false'); });
+    });
+  });
+
+  /* 關於我：展開／收合 */
+  var disc = document.querySelector('.disc');
+  var discBtn = document.getElementById('discBtn');
+  discBtn.addEventListener('click', function(){
+    var open = disc.classList.toggle('open');
+    discBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  /* 小 bot 的眼睛跟著滑鼠（同教學站） */
+  var characters = Array.prototype.slice.call(document.querySelectorAll('.crit'));
+  var pointer = null, frame = 0;
+  function update(){
     frame = 0;
-    // Batch all geometry reads before style writes, once per animation frame.
-    const offsets = characters.map(character => {
+    var offsets = characters.map(function(c){
       if (!pointer) return [0, 0];
-      const rect = character.getBoundingClientRect();
-      const dx = pointer.x - (rect.left + rect.width / 2);
-      const dy = pointer.y - (rect.top + rect.height / 2);
-      const distance = Math.hypot(dx, dy);
-      const radius = Math.min(character.classList.contains('c-orb') ? 11 : 3, distance * .08);
-      return distance ? [dx / distance * radius, dy / distance * radius] : [0, 0];
+      var r = c.getBoundingClientRect();
+      var dx = pointer.x - (r.left + r.width / 2), dy = pointer.y - (r.top + r.height / 2);
+      var d = Math.hypot(dx, dy);
+      var radius = Math.min(c.classList.contains('mini') ? 2.5 : 3, d * .08);
+      return d ? [dx / d * radius, dy / d * radius] : [0, 0];
     });
-    art.classList.toggle('is-resting', !pointer);
-    characters.forEach((character, index) => {
-      character.style.setProperty('--ex', `${offsets[index][0].toFixed(2)}px`);
-      character.style.setProperty('--ey', `${offsets[index][1].toFixed(2)}px`);
+    document.body.classList.toggle('is-resting', !pointer);
+    characters.forEach(function(c, i){
+      c.style.setProperty('--ex', offsets[i][0].toFixed(2) + 'px');
+      c.style.setProperty('--ey', offsets[i][1].toFixed(2) + 'px');
     });
   }
-  function schedule() {
-    if (!frame) frame = requestAnimationFrame(update);
-  }
-  function reset() {
-    pointer = null;
-    schedule();
-  }
-  // Reduced motion retains pointer-driven gaze; CSS shortens its transition to .05s.
-  window.addEventListener('pointermove', event => {
-    pointer = {x: event.clientX, y: event.clientY};
-    schedule();
-  }, {passive: true});
-  window.addEventListener('scroll', () => { if (pointer) schedule(); }, {passive: true});
-  window.addEventListener('resize', () => { if (pointer) schedule(); }, {passive: true});
-  document.addEventListener('pointerleave', reset);
+  function schedule(){ if (!frame) frame = requestAnimationFrame(update); }
+  function reset(){ pointer = null; schedule(); }
+  window.addEventListener('pointermove', function(e){ pointer = {x: e.clientX, y: e.clientY}; schedule(); }, {passive: true});
+  window.addEventListener('scroll', function(){ if (pointer) schedule(); }, {passive: true});
+  window.addEventListener('resize', function(){ if (pointer) schedule(); }, {passive: true});
   document.addEventListener('mouseleave', reset);
   window.addEventListener('blur', reset);
-  ['pointerup', 'pointercancel'].forEach(type => {
-    window.addEventListener(type, event => { if (event.pointerType === 'touch') reset(); });
+  ['pointerup', 'pointercancel'].forEach(function(t){
+    window.addEventListener(t, function(e){ if (e.pointerType === 'touch') reset(); });
   });
 })();
-</script></body></html>
+</script>
+</body>
+</html>
