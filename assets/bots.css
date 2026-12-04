@@ -1,0 +1,21 @@
+/* 共用小 bot（有眼睛、會眨眼、眼睛跟著滑鼠）。規範見 DESIGN.md。全部限定在 .crit 底下，不影響頁面其他樣式。 */
+.crit{position:relative;display:block;flex-shrink:0;--float:3px;--period:4.4s;--phase:0s;--blink:5s;--blink-phase:0s;--eye-w:3px;--eye-h:7px;--gap:5px}
+.crit .body{display:block;position:relative;width:100%;height:100%;background:var(--color,#388ff3)}
+.crit.mini{width:28px;height:28px}
+.crit.mini.is-capsule{height:17px}.crit.mini.is-capsule .eyes{--eye-h:5.5px}
+.crit .square{border-radius:7px}
+.crit .circle{border-radius:50%}
+.crit .hex{clip-path:polygon(25% 7%,75% 7%,100% 50%,75% 93%,25% 93%,0 50%)}
+.crit .triangle{clip-path:polygon(50% 3%,100% 94%,0 94%);border-radius:8px}
+.crit .capsule{border-radius:99px}
+.crit .cloud{border-radius:44% 47% 37% 45%;transform:rotate(12deg)}
+.crit .cloud:before,.crit .cloud:after{content:"";position:absolute;background:inherit;border-radius:50%;width:65%;height:70%;top:-13%;left:7%}
+.crit .cloud:after{left:46%;top:16%}
+.crit .eyes{position:absolute;left:50%;top:50%;display:flex;gap:var(--gap);transform:translate(calc(-50% + var(--ex,0px)),calc(-50% + var(--ey,0px)));transition:transform .12s ease-out}
+.crit .triangle~.eyes{top:68%}
+.crit .eye{display:block;width:var(--eye-w);height:var(--eye-h);border-radius:50%;background:#fff;transform:rotate(15deg);transform-origin:center}
+.is-resting .crit .eyes{transition-duration:.6s}
+@keyframes crit-float{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(-1 * var(--float)))}}
+@keyframes crit-blink{0%,94%,98%,100%{transform:rotate(15deg) scaleY(1)}96%{transform:rotate(15deg) scaleY(.1)}}
+@media(prefers-reduced-motion:no-preference){.crit{animation:crit-float var(--period) ease-in-out var(--phase) infinite}.crit .eye{animation:crit-blink var(--blink) linear var(--blink-phase) infinite}}
+@media(prefers-reduced-motion:reduce){.crit,.crit .eye{animation:none}.crit .eyes,.is-resting .crit .eyes{transition-duration:.05s}}

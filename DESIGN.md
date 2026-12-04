@@ -35,8 +35,15 @@
 - 會上下浮動、會眨眼，眼睛跟著滑鼠轉。`prefers-reduced-motion: reduce` 時不浮動、不眨眼，只保留眼睛跟隨。
 - 首屏：教學站中間是黑色圓球，個人頁中間是插畫頭像，周圍各 6 隻彩色小 bot。
 - 卡片上的小圖示用同一套（`.crit.mini`），顏色和形狀跟卡片底色搭配。
+- 全站沒有「沒眼睛的色塊」：導覽列「陳執董」前是黑色小 bot（`.brand-bot`），章節頁篇別標籤前是該篇顏色的小 bot（第一篇藍方塊、第二篇橘雲、第三篇綠六角、第四篇紫三角）。
+- 共用檔：`assets/bots.css`、`assets/bots.js`（章節頁和課程頁用）。教學站首頁、個人頁自帶同一套程式，不要重複載入 `bots.js`。
 
 ## 分享預覽
 
 - 每頁都有 canonical、og、twitter card。教學站共用 `grokbot/og-share.png`（1200×630），個人頁用頭像。
 - 新增頁面時一併加進 `sitemap.xml`。
+
+## 導覽列項目
+
+- 陳執董（/me/）、Grok Bot 教學（/me/grokbot/）、12/30 工作坊（/me/boss-ai/，2026-12-27 後自動隱藏）、關於我（/me/）、Grok Bot 官網 ↗（https://x.ai/bot，另開分頁）、加入 LINE 社群按鈕。
+- 不要再連到舊的 edjumptw.github.io/grok-bot-guide/。
