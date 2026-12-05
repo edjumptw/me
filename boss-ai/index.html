@@ -739,7 +739,7 @@ button,input,select,textarea{font:inherit;color:inherit}
       <details><summary>一天做得完嗎？</summary><p>當天會做好 AI 營運長、裝好 AI 策略長，再從營收長、行銷長、財務長選一位現場做出來。另外兩位給你範本，回去照著做。</p></details>
       <details><summary>有人推薦我來，怎麼報名？</summary><p>報名表的「報名方式」選「有推薦人」，填上推薦你的 BNC 會員的稱呼和手機，送出後會出現 NT$4,800 的付款按鈕。行政會核對推薦人，不符的話會請你補差額或全額退款。</p></details>
       <details><summary>兩人同行怎麼報名？</summary><p>報名表選「兩人同行」，填上同行者的稱呼和手機，兩位每人 NT$4,800。BNC 會員價不跟兩人同行優惠疊加。</p></details>
-      <details><summary>一定要買 Grok Premium 嗎？</summary><p>要。Grok Bot 包含在 Premium（US$30／月，未稅）、Super、Ultra 方案，以官方網站 <a class="ext" href="https://grok.com/product/bot" rel="noopener">grok.com/product/bot</a> 公布的方案為準。建議上課前先開通，當天就能直接做。</p></details>
+      <details><summary>要先買什麼方案？</summary><p>要有能用 Grok Bot 的方案。現在新訂閱至少要 Premium（US$30／月，未稅），Super、Ultra 也可以；已經有 SuperGrok 或 Cursor 舊方案的人，可以先照<a class="ext" href="/me/grokbot/part1/02-plans.html">教學站第 2 章</a>確認，不一定要重買。方案以官方網站 <a class="ext" href="https://grok.com/product/bot" rel="noopener">grok.com/product/bot</a> 公布的方案為準。建議上課前先開通，當天就能直接做。</p></details>
       <details><summary>Mac 和 Windows 都可以嗎？</summary><p>都可以，上課請帶筆電。</p></details>
       <details><summary>Bot 可以接 LINE 嗎？</summary><p>可以串 LINE 官方帳號。這不是 Grok 官方內建的連接，要用 LINE 官方帳號的 API 另外設定。課堂上會示範，詳細做法寫在操作手冊。</p></details>
       <details><summary>公司資料放進去安全嗎？</summary><p>每位學員都用自己的帳號，也是一人一台機器，只有你的 Bot 能用。密碼留在你自己的登入工作階段，不用寫進 Bot。發送、花錢、刪除、發布前一定先問你。銀行帳密、身分證字號和員工薪資明細，請不要放進去。</p></details>
@@ -1038,7 +1038,7 @@ form.addEventListener("submit", async (e) => {
     box.className = "result ok";
     box.replaceChildren();
     const msg = document.createElement("span");
-    msg.textContent = "已收到你的報名資料。下一步請完成付款，付款後才算保留名額。";
+    msg.textContent = "報名資料已送出。下一步請完成付款，付款後才算保留名額；有任何問題，請在 LINE 社群告訴我們。";
     const link = document.createElement("a");
     link.className = "btn pay-btn";
     link.href = pay.url;
