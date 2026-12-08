@@ -49,4 +49,4 @@
 - 陳執董（/me/）、Grok Bot 教學（/me/grokbot/）、12/30 工作坊（/me/boss-ai/，2026-12-27 後自動隱藏）、關於我（/me/）、Grok Bot 官網 ↗（https://x.ai/bot，另開分頁）、加入 LINE 社群按鈕。
 - 不要再連到舊的 edjumptw.github.io/grok-bot-guide/。
 
-- 首頁頭像：Grok 6 隻小 bot 和 Clawd 由 `assets/clawd.js` 帶著沿六角星芒走（淡虛線是路線）；Clawd 的眼睛也由這支程式控制眨眼和看滑鼠。Claude 教學頁也要載入它。
+- 首頁頭像：Grok 6 隻小 bot 和 Clawd 由 `assets/clawd.js` 帶著沿六角星芒走；Clawd 的眼睛也由這支程式控制眨眼和看滑鼠。Claude 教學頁也要載入它。

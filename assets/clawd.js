@@ -37,7 +37,7 @@
   var orbs = art ? Array.prototype.slice.call(art.querySelectorAll('.orb')) : [];
   if (!orbs.length) return;
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var PERIOD = 28000, pts = [], seg = [], total = 0, lastW = 0, line = null;
+  var PERIOD = 28000, pts = [], seg = [], total = 0, lastW = 0;
   function build() {
     var w = art.clientWidth, cs = getComputedStyle(art);
     function v(n, d) { return parseFloat(cs.getPropertyValue(n)) || d; }
@@ -53,16 +53,6 @@
       seg.push(L); total += L;
     }
     lastW = w;
-    // 淡淡的虛線六角星，讓人看得出路線
-    var d = pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('') + 'Z';
-    if (!line) {
-      line = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      line.setAttribute('class', 'star-line'); line.setAttribute('aria-hidden', 'true');
-      line.innerHTML = '<path fill="none" stroke="#dcdce2" stroke-width="1.2" stroke-dasharray="3 5" stroke-linejoin="round"/>';
-      art.insertBefore(line, art.firstChild);
-    }
-    line.setAttribute('viewBox', '0 0 ' + w + ' ' + art.clientHeight);
-    line.firstChild.setAttribute('d', d);
   }
   function at(t) {
     var d = t * total;
