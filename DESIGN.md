@@ -6,6 +6,7 @@
 
 - `/me/`：個人頁（`index.html`）。
 - `/me/grokbot/`：Grok Bot 教學站首頁，16 章在 `grokbot/part1`～`part4`。
+- `/me/claude/`：Claude 教學（單頁，非官方），由章節頁版面延伸，同樣載入 `assets/bots.css`、`assets/bots.js`。
 - `/me/personal.html` 和 `/me/part1/…`～`/me/part4/…` 是舊網址，只留自動轉址頁，不要放內容。
 - `/me/boss-ai/`：12/30 老闆 AI 工作坊課程頁。版面保留賣課頁原本的樣子，只加共用導覽（class 用 `snav` 前綴）。舊網址 edjumptw.github.io/boss-ai/ 轉到這裡。
 - `/me/wecom.html`：企業微信頁。
@@ -20,7 +21,7 @@
 ## 共用元素
 
 - 背景：白底淡點點格紋，`#fff radial-gradient(#dedee34d .7px, transparent .7px) 0 0/18px 18px`。
-- 導覽列：固定在上方的白色圓角膠囊（圓角 14px、1px `#e8e8eb` 邊框）。兩站內容一樣：左邊「陳執董」回 `/me/`，中間「Grok Bot 教學」「12/30 工作坊」「關於我」，右邊黑色「加入 LINE 社群」。目前所在的那一項加 `aria-current`。手機版導覽項目換到第二列。
+- 導覽列：固定在上方的白色圓角膠囊（圓角 14px、1px `#e8e8eb` 邊框）。兩站內容一樣：左邊「陳執董」回 `/me/`，中間「Grok Bot 教學」「Claude 教學」「12/30 工作坊」「關於我」，右邊黑色「加入 LINE 社群」。目前所在的那一項加 `aria-current`。手機版導覽項目換到第二列。
 - 有期限的連結（例如 12/30 工作坊）加 `data-until="…+08:00"`，頁面上的小腳本過期自動隱藏。
 - 按鈕：黑底白字膠囊為主要，白底灰框為次要，高度至少 46px。
 - 卡片：粉彩底、圓角 18–20px。藍 `#eaf2ff`、橙 `#fff0e3`、綠 `#e6f8ef`、紫 `#eeeafd`。
