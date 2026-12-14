@@ -10,6 +10,7 @@
 - `/me/personal.html` 和 `/me/part1/…`～`/me/part4/…` 是舊網址，只留自動轉址頁，不要放內容。
 - `/me/boss-ai/`：12/30 老闆 AI 工作坊課程頁。版面保留賣課頁原本的樣子，只加共用導覽（class 用 `snav` 前綴）。舊網址 edjumptw.github.io/boss-ai/ 轉到這裡。
 - `/me/wecom.html`：企業微信頁。
+- `/me/wechat-oa.html`：微信公眾號頁（「陳執董跑陸了」QR Code）。
 
 ## 先守住的事
 
