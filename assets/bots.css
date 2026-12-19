@@ -19,3 +19,12 @@
 @keyframes crit-blink{0%,94%,98%,100%{transform:rotate(15deg) scaleY(1)}96%{transform:rotate(15deg) scaleY(.1)}}
 @media(prefers-reduced-motion:no-preference){.crit{animation:crit-float var(--period) ease-in-out var(--phase) infinite}.crit .eye{animation:crit-blink var(--blink) linear var(--blink-phase) infinite}}
 @media(prefers-reduced-motion:reduce){.crit,.crit .eye{animation:none}.crit .eyes,.is-resting .crit .eyes{transition-duration:.05s}}
+
+/* Grok Bot 家族風格：SVG 造型＋兩隻白色斜膠囊眼（斜 18 度，斜度畫在內層，眨眼與跟隨不會跑掉） */
+.crit>.gb-svg{display:block;width:100%;height:100%;overflow:visible}
+.crit .ge{transform:translate(var(--ex,0px),var(--ey,0px));transition:transform .12s ease-out}
+.crit .ge>*{transform-box:fill-box;transform-origin:center}
+.is-resting .crit .ge{transition-duration:.6s}
+@keyframes gb-blink{0%,94%,98%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@media(prefers-reduced-motion:no-preference){.crit .ge>*{animation:gb-blink var(--blink,5s) linear var(--blink-phase,0s) infinite}}
+@media(prefers-reduced-motion:reduce){.crit .ge>*{animation:none}.crit .ge,.is-resting .crit .ge{transition-duration:.05s}}
