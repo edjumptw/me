@@ -7,7 +7,7 @@
 - `/me/`：個人頁（`index.html`）。
 - `/me/grokbot/`：Grok Bot 教學站首頁，16 章在 `grokbot/part1`～`part4`。
 - `/me/claude/`：Claude 教學（單頁，非官方），由章節頁版面延伸，同樣載入 `assets/bots.css`、`assets/bots.js`。
-- `/me/muse/`：Muse 教學（單頁，非官方），版型跟 Claude 教學一樣，只用自家小 bot，不放 Muse 標誌。文字正本在 Notion。
+- `/me/muse/`：Muse 教學（單頁，非官方），版型跟 Claude 教學一樣，用 Muse 官方「m」標誌（藍色漸層）和照官方造型畫的吉祥物，重點色用 Muse 藍；不用 Grok Bot 的小 bot（2026-12-24 執董定）。首頁介紹某個工具的卡片，也一律用那個工具自己的圖案。文字正本在 Notion。
 - `/me/personal.html` 和 `/me/part1/…`～`/me/part4/…` 是舊網址，只留自動轉址頁，不要放內容。
 - `/me/boss-ai/`：12/30 老闆 AI 工作坊課程頁。版面保留賣課頁原本的樣子，只加共用導覽（class 用 `snav` 前綴）。舊網址 edjumptw.github.io/boss-ai/ 轉到這裡。
 - `/me/wecom.html`：企業微信頁。
