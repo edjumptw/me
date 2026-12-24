@@ -123,6 +123,16 @@ h1{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1.15;letter-spacin
 .part p{font-size:14px;line-height:1.8}
 .blue{background:#eaf2ff}.orange{background:#fff0e3}.green{background:#e6f8ef}.purple{background:#eeeafd}
 
+/* 過期內容一律真的隱藏（.btn 的 display 會蓋掉 hidden，2026-12-24 修） */
+[data-until][hidden]{display:none!important}
+
+/* 老闆 AI 入門、顧問服務 */
+.start .part{display:flex;flex-direction:column;align-items:flex-start}
+.start .first{margin:14px 0 20px;padding-top:12px;border-top:1px solid #0000001a;color:#111;align-self:stretch}
+.start .btn{margin-top:auto}
+.consult-how{margin-top:18px;font-size:15px;line-height:1.8;max-width:720px}
+.consult-cta{margin-top:18px}
+
 /* 課程與報名 */
 .offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .offer{border-radius:20px;padding:28px 26px;display:flex;flex-direction:column;background:#eaf2ff}
@@ -293,8 +303,9 @@ body{overflow-x:clip}
   </p>
   </div><div class="actions">
     <a class="btn btn-prominent press" href="/me/boss-ai/" data-until="2026-12-17T00:00:00+08:00"><span class="zh">12/30 高雄｜老闆 AI 工作坊報名</span><span class="en-text">12/30 Kaohsiung · AI Workshop for Business Owners</span></a>
+    <a class="btn btn-prominent press" href="#start"><span class="zh">老闆第一次用 AI，從這裡開始</span><span class="en-text">New to AI? Start here</span></a>
     <a class="btn ghost press" href="https://line.me/ti/g2/7qQim1WtxNfE2pEp_WWH5THJNdgmu-qiC3qByg" target="_blank" rel="noopener"><span class="zh">加入陳執董的商業社群（LINE）</span><span class="en-text">Join Jump's Business Community (LINE)</span></a>
-  </div><a class="hero-more" href="#shop"><span class="zh">還有其他課程和免費說明會，<b>看全部課程與報名 ↓</b></span><span class="en-text">More courses and free talks — <b>see all courses ↓</b></span></a><div class="chips">
+  </div><a class="hero-more" href="#shop"><span class="zh">也有課程可以報名，<b>看全部課程與報名 ↓</b></span><span class="en-text">Courses are open too — <b>see all courses ↓</b></span></a><div class="chips">
     <span class="chip"><span class="zh">台灣行銷人協會 理事長</span><span class="en-text">Taiwan Marketers Association President</span></span>
     <span class="chip"><span class="zh">BNC 執行董事</span><span class="en-text">BNC Executive Director</span></span>
     <span class="chip"><span class="zh">Podcast 主持人</span><span class="en-text">Podcast Host</span></span>
@@ -303,6 +314,8 @@ body{overflow-x:clip}
     <span class="chip"><span class="zh">兩岸孵化推動者</span><span class="en-text">Cross-strait Incubation Advocate</span></span>
     <span class="chip">JCI · LCI · BNI → BNC</span>
   </div><nav class="jump" aria-label="頁面導覽">
+      <a class="press" href="#start"><span class="zh">AI 入門</span><span class="en-text">AI basics</span></a>
+      <a class="press" href="#consult"><span class="zh">顧問</span><span class="en-text">Advisory</span></a>
       <a class="press" href="#follow"><span class="zh">追蹤</span><span class="en-text">Follow</span></a>
       <a class="press" href="#shop"><span class="zh">報名</span><span class="en-text">Courses</span></a>
       <a class="press" href="#content"><span class="zh">內容</span><span class="en-text">Content</span></a>
@@ -310,6 +323,23 @@ body{overflow-x:clip}
       <a class="press" href="#about"><span class="zh">關於</span><span class="en-text">About</span></a>
       <a class="press" href="#connect"><span class="zh">聯繫</span><span class="en-text">Connect</span></a>
     </nav></div>
+  <!-- 老闆 AI 入門：各平台的 AI 入門文導回這裡（#start） -->
+  <section class="sec" id="start">
+    <div class="sec-head"><h2><span class="zh">老闆第一次用 AI，從這裡開始</span><span class="en-text">New to AI? Start Here</span></h2>
+    <p class="sec-lede"><span class="zh">AI 工具那麼多，不用每個都學。先挑一個，拿手上的一件小事試試看，順了再往下走。</span><span class="en-text">You don’t need every AI tool. Pick one, try it on a small task you already have, and go from there.</span></p></div>
+    <ol class="parts start" aria-label="老闆 AI 入門三步">
+      <li class="part blue"><span class="crit mini" aria-hidden="true" style="--phase:-0.9s;--blink-phase:-1.4s"><svg class="gb-svg gb-square" viewBox="0 0 100 100" style="color:#388ff3" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="88" height="88" rx="27"/><g class="ge" fill="#fff"><g><g transform="rotate(-18 34.0 50.0)"><rect x="26.5" y="34.5" width="15" height="31" rx="7.5"/></g></g><g><g transform="rotate(-18 66.0 50.0)"><rect x="58.5" y="34.5" width="15" height="31" rx="7.5"/></g></g></g></svg></span><small>01</small><h3><span class="zh">先學會問：Claude</span><span class="en-text">Learn to ask: Claude</span></h3><p><span class="zh">幫你想、幫你寫、幫你讀長文件。有免費版，可以先試。</span><span class="en-text">It thinks, writes and reads long documents with you. There is a free plan to try.</span></p>
+        <p class="first"><span class="zh"><b>第一件事：</b>找一封還沒回的信，請它先幫你寫好回覆。</span><span class="en-text"><b>First task: </b>take an email you haven’t answered and ask for a draft reply.</span></p>
+        <a class="btn ghost press" href="/me/claude/"><span class="zh">看 Claude 教學</span><span class="en-text">Claude guide</span></a></li>
+      <li class="part orange"><span class="crit mini" aria-hidden="true" style="--phase:-1.8s;--blink-phase:-2.8s"><svg class="gb-svg gb-cloud" viewBox="0 0 100 100" style="color:#f58a1d" fill="currentColor" aria-hidden="true"><path d="M27 84a21 21 0 0 1-4-41.6A27 27 0 0 1 74 31.5 21.5 21.5 0 0 1 80 84Z"/><g class="ge" fill="#fff"><g><g transform="rotate(-18 36.0 60.0)"><rect x="29.0" y="46.0" width="14" height="28" rx="7.0"/></g></g><g><g transform="rotate(-18 66.0 60.0)"><rect x="59.0" y="46.0" width="14" height="28" rx="7.0"/></g></g></g></svg></span><small>02</small><h3><span class="zh">再學會派工：Grok Bot</span><span class="en-text">Then delegate: Grok Bot</span></h3><p><span class="zh">像請了一位 AI 員工，交代完它自己去做。要付費方案才有。</span><span class="en-text">Like an AI employee: hand over a task and it gets on with it. Needs a paid plan.</span></p>
+        <p class="first"><span class="zh"><b>第一件事：</b>請它整理今天的信件和行事曆，列出要你決定的事。</span><span class="en-text"><b>First task: </b>ask it to go through today’s mail and calendar and list what needs your decision.</span></p>
+        <a class="btn ghost press" href="/me/grokbot/part1/04-handoff.html"><span class="zh">看第一天怎麼交代</span><span class="en-text">Your first handoff</span></a></li>
+      <li class="part green"><span class="crit mini" aria-hidden="true" style="--phase:-2.7s;--blink-phase:-4.2s"><svg class="gb-svg gb-hex" viewBox="0 0 100 100" style="color:#32c98b" fill="currentColor" aria-hidden="true"><path d="M89.5 42.2 Q94.0 50.0 89.5 57.8 L76.5 80.3 Q72.0 88.1 63.0 88.1 L37.0 88.1 Q28.0 88.1 23.5 80.3 L10.5 57.8 Q6.0 50.0 10.5 42.2 L23.5 19.7 Q28.0 11.9 37.0 11.9 L63.0 11.9 Q72.0 11.9 76.5 19.7 Z"/><g class="ge" fill="#fff"><g><g transform="rotate(-18 35.0 50.0)"><rect x="28.0" y="35.5" width="14" height="29" rx="7.0"/></g></g><g><g transform="rotate(-18 65.0 50.0)"><rect x="58.0" y="35.5" width="14" height="29" rx="7.0"/></g></g></g></svg></span><small>03</small><h3><span class="zh">想有人帶：找我聊</span><span class="en-text">Want a hand? Talk to me</span></h3><p><span class="zh">自己試過還是卡住，或公司好幾個人要一起用，就不用自己摸索。</span><span class="en-text">If you’re stuck, or several people at your company need to start together.</span></p>
+        <p class="first"><span class="zh"><b>第一件事：</b>想好公司裡最花你時間的一件事，先跟我說這件就好。</span><span class="en-text"><b>First task: </b>think of the one job that eats most of your time, and tell me about that.</span></p>
+        <a class="btn ghost press" href="#consult"><span class="zh">看 AI 顧問服務</span><span class="en-text">AI advisory</span></a></li>
+    </ol>
+  </section>
+
   <!-- 追蹤我（2026-12-14 預覽：社群入口放大、私域兩個主場） -->
   <section class="sec" id="follow">
     <div class="sec-head"><h2><span class="zh">跟上我的 AI 直播</span><span class="en-text">Follow My AI Live Streams</span></h2>
@@ -346,6 +376,38 @@ body{overflow-x:clip}
   </section>
 
 <section class="sec" id="doing"><div class="sec-head"><h2><span class="zh">我在做的三件事</span><span class="en-text">What I'm Working On</span></h2></div><ol class="parts doing" aria-label="我在做的事"><li class="part blue"><span class="crit mini" aria-hidden="true" style="--phase:-0.9s;--blink-phase:-1.4s"><svg class="gb-svg gb-square" viewBox="0 0 100 100" style="color:#388ff3" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="88" height="88" rx="27"/><g class="ge" fill="#fff"><g><g transform="rotate(-18 34.0 50.0)"><rect x="26.5" y="34.5" width="15" height="31" rx="7.5"/></g></g><g><g transform="rotate(-18 66.0 50.0)"><rect x="58.5" y="34.5" width="15" height="31" rx="7.5"/></g></g></g></svg></span><small>01</small><h3><span class="zh">跨境產業策略與發展</span><span class="en-text">Cross-border Industry Strategy &amp; Development</span></h3><p><span class="zh">兩岸商務建橋、BNC 市場考察・金門大學逕博組研究中</span><span class="en-text">Cross-strait business bridging, BNC market visits · Direct-track PhD research at National Quemoy University</span></p></li><li class="part orange"><span class="crit mini" aria-hidden="true" style="--phase:-1.8s;--blink-phase:-2.8s"><svg class="gb-svg gb-cloud" viewBox="0 0 100 100" style="color:#f58a1d" fill="currentColor" aria-hidden="true"><path d="M27 84a21 21 0 0 1-4-41.6A27 27 0 0 1 74 31.5 21.5 21.5 0 0 1 80 84Z"/><g class="ge" fill="#fff"><g><g transform="rotate(-18 36.0 60.0)"><rect x="29.0" y="46.0" width="14" height="28" rx="7.0"/></g></g><g><g transform="rotate(-18 66.0 60.0)"><rect x="59.0" y="46.0" width="14" height="28" rx="7.0"/></g></g></g></svg></span><small>02</small><h3><span class="zh">老闆的 AI 實作課</span><span class="en-text">Hands-on AI for business owners</span></h3><p><span class="zh">工作坊、實戰營、說明會</span><span class="en-text">Workshops, bootcamps and free online talks</span></p></li><li class="part green"><span class="crit mini" aria-hidden="true" style="--phase:-2.7s;--blink-phase:-4.2s"><svg class="gb-svg gb-hex" viewBox="0 0 100 100" style="color:#32c98b" fill="currentColor" aria-hidden="true"><path d="M89.5 42.2 Q94.0 50.0 89.5 57.8 L76.5 80.3 Q72.0 88.1 63.0 88.1 L37.0 88.1 Q28.0 88.1 23.5 80.3 L10.5 57.8 Q6.0 50.0 10.5 42.2 L23.5 19.7 Q28.0 11.9 37.0 11.9 L63.0 11.9 Q72.0 11.9 76.5 19.7 Z"/><g class="ge" fill="#fff"><g><g transform="rotate(-18 35.0 50.0)"><rect x="28.0" y="35.5" width="14" height="29" rx="7.0"/></g></g><g><g transform="rotate(-18 65.0 50.0)"><rect x="58.0" y="35.5" width="14" height="29" rx="7.0"/></g></g></g></svg></span><small>03</small><h3><span class="zh">自媒體與 Podcast</span><span class="en-text">Media & podcast</span></h3><p><span class="zh">陳執董的商業洞察</span><span class="en-text">Business Insight with Jump</span></p></li></ol></section>
+  <!-- 老闆 AI 顧問服務 -->
+  <section class="sec band" id="consult">
+    <div class="sec-head"><h2><span class="zh">老闆 AI 顧問服務</span><span class="en-text">AI Advisory for Business Owners</span></h2>
+    <p class="sec-lede"><span class="zh">我自己的公司，現在就是我跟一群 AI 員工一起在做事。踩過的坑、排好的分工，可以直接拿來幫你省時間。</span><span class="en-text">My own company already runs with a team of AI workers. I can help you skip the mistakes I made and set up a division of work that fits you.</span></p></div>
+    <div class="sec-body">
+    <div class="group">
+      <div class="row">
+        <div class="row-body">
+          <div class="row-title"><span class="zh">一對一企業診斷</span><span class="en-text">One-on-one business review</span></div>
+          <div class="row-desc"><span class="zh">一起看你公司每天在忙什麼，挑出最適合先交給 AI 的一兩件事</span><span class="en-text">We look at what keeps your company busy and pick the one or two jobs to hand to AI first</span></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-body">
+          <div class="row-title"><span class="zh">Grok Bot 實戰教學</span><span class="en-text">Hands-on Grok Bot training</span></div>
+          <div class="row-desc"><span class="zh">用你自己公司的工作來教，從第一個任務，做到每天固定幫你跑</span><span class="en-text">Taught on your own work, from the first task to a daily routine that runs for you</span></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-body">
+          <div class="row-title"><span class="zh">企業 AI 戰情室</span><span class="en-text">Company AI control room</span></div>
+          <div class="row-desc"><span class="zh">把幾位 AI 員工的分工、進度和要你決定的事放在同一個地方，打開就看得到</span><span class="en-text">One place to see what each AI worker is doing and what is waiting for your decision</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="consult-how"><span class="zh"><b>怎麼開始：</b>加 LINE 官方帳號，告訴我你的行業、公司人數，還有現在最花時間的一件事。範圍和費用先談清楚，你同意了才開始。</span><span class="en-text"><b>How to start: </b>add me on LINE and tell me your industry, team size and the job that takes most of your time. We agree on scope and fees before anything starts.</span></p>
+    <div class="cta-entry consult-cta">
+      <a class="btn btn-prominent press" href="https://line.me/R/ti/p/@jvs3260l" target="_blank" rel="noopener"><span class="zh">加 LINE 官方帳號聊聊</span><span class="en-text">Talk to me on LINE</span></a>
+    </div>
+    </div>
+  </section>
+
 <!-- 課程與報名：每張卡片用 data-until 設下架時間（台北時間），過了就自動隱藏 -->
   <section class="sec" id="shop">
     <div class="sec-head"><h2><span class="zh">課程與報名</span><span class="en-text">Courses & Sign-up</span></h2>
